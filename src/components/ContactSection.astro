@@ -165,7 +165,7 @@ const phoneHref = `tel:${phoneDigits.length === 10 ? `+1${phoneDigits}` : phoneD
 
   .ct-addr {
     font-family: var(--f-display);
-    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    font-size: var(--s-title);
     font-weight: 360;
     letter-spacing: -0.01em;
     word-break: break-all;
@@ -200,7 +200,7 @@ const phoneHref = `tel:${phoneDigits.length === 10 ? `+1${phoneDigits}` : phoneD
 
   .ct-dl dd {
     margin: 0;
-    font-size: 1.05rem;
+    font-size: var(--s-lede);
   }
 
   .ct-tel {
@@ -224,25 +224,21 @@ const phoneHref = `tel:${phoneDigits.length === 10 ? `+1${phoneDigits}` : phoneD
     display: grid;
     gap: var(--sp-2);
     padding: 22px 22px 20px;
-    border: 1px solid var(--sol);
+    border: 1px solid var(--faint);
     border-radius: var(--radius-2);
-    background: color-mix(in srgb, var(--sol) 8%, transparent);
+    background: color-mix(in srgb, var(--void-2) 80%, transparent);
     text-decoration: none;
-    transition: background var(--dur-fast);
+    transition: border-color var(--dur-fast);
   }
 
   .ct-resume:hover {
-    background: color-mix(in srgb, var(--sol) 15%, transparent);
+    border-color: var(--dim);
   }
 
   .ct-r-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-  }
-
-  .ct-r-top .mono {
-    color: var(--sol);
   }
 
   .ct-r-ico {
@@ -258,7 +254,7 @@ const phoneHref = `tel:${phoneDigits.length === 10 ? `+1${phoneDigits}` : phoneD
 
   .ct-r-title {
     font-family: var(--f-display);
-    font-size: 1.7rem;
+    font-size: var(--s-title);
     font-weight: 380;
     line-height: 1.15;
   }
@@ -282,7 +278,7 @@ const phoneHref = `tel:${phoneDigits.length === 10 ? `+1${phoneDigits}` : phoneD
     align-items: baseline;
     gap: 2px var(--sp-4);
     padding: 18px 4px;
-    font-size: 1.15rem;
+    font-size: var(--s-lede);
     text-decoration: none;
   }
 

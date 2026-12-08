@@ -195,6 +195,9 @@ const description =
   .figwrap {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    /* Phones scroll the chart: a thin scrollbar in the page's greys, not the system one. */
+    scrollbar-width: thin;
+    scrollbar-color: var(--faint) transparent;
   }
 
   .figwrap:focus-visible {
@@ -227,7 +230,7 @@ const description =
     fill: var(--dim);
     font-family: var(--f-data);
     font-size: 14px;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.02em;
   }
 
   .star text {
@@ -272,12 +275,8 @@ const description =
   }
 
   .overview h3 {
-    font-size: 2rem;
+    font-size: var(--s-title);
     font-weight: 400;
-  }
-
-  .overview .mono {
-    text-transform: uppercase;
   }
 
   .panel-head {
@@ -316,8 +315,7 @@ const description =
     margin-top: 8px;
     font-family: var(--f-data);
     font-size: var(--s-cap);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.02em;
     color: var(--dim);
     text-shadow: var(--halo);
   }

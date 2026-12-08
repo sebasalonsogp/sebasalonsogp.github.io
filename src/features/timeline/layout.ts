@@ -25,9 +25,9 @@ const CONE_HEIGHT = 60;
 const LINE = 17;
 /** Lead time before the first role (years). */
 const LEAD = 0.25;
-/** Estimated glyph advance for labels (14 px body) and sublabels (11.5 px mono). */
+/** Estimated glyph advance for labels (14 px body) and sublabels (12 px mono, 0.02em). */
 const LABEL_CHAR = 7.2;
-const SUBLABEL_CHAR = 6.9;
+const SUBLABEL_CHAR = 7.45;
 /** Minimum gap between one role's labels and the next role in the same row. */
 const LABEL_GAP = 12;
 
@@ -80,7 +80,7 @@ export interface TimelineLayout {
     /** Where the dotted line from the latest role to now starts (none for an ongoing role). */
     from: number | null;
     cone: { width: number; height: number };
-    /** Label anchors: "FUTURE LIGHT CONE" and the two availability lines (x, y). */
+    /** Label anchors: "Future light cone" and the two availability lines (x, y). */
     labelX: number;
     titleY: number;
     availability: { text: string; y: number }[];
@@ -141,7 +141,7 @@ export function layoutTimeline(
     const count = Math.max(1, rows.get(lane)?.length ?? 0);
     const y = Array.from({ length: count }, (_, i) => next + i * ROW);
     next += count * ROW;
-    return { lane, label: lanes[lane].toUpperCase(), y };
+    return { lane, label: lanes[lane], y };
   });
   const bottom = next - ROW + 22;
   const rowY = (lane: Lane, row: number) => laneRows.find((l) => l.lane === lane)!.y[row]!;

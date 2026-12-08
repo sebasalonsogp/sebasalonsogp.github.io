@@ -246,11 +246,11 @@ test.describe('landing previews', () => {
           els
             .map((el) => el.getBoundingClientRect())
             .filter((r) => r.height > 0)
-            .map((r) => [r.top, r.bottom]),
+            .map(({ top, bottom }) => ({ top, bottom })),
         );
         for (let i = 1; i < boxes.length; i++) {
-          expect(boxes[i]![0], `${id} at ${width} px, item ${i}`).toBeGreaterThanOrEqual(
-            boxes[i - 1]![1] - 0.5,
+          expect(boxes[i]!.top, `${id} at ${width} px, item ${i}`).toBeGreaterThanOrEqual(
+            boxes[i - 1]!.bottom - 0.5,
           );
         }
         await page.keyboard.press('Escape');

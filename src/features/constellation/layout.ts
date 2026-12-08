@@ -148,7 +148,7 @@ export function layoutConstellation(
     const members = nodes.filter((n) => n.group === g);
     const meanX = members.reduce((sum, n) => sum + n.x, 0) / members.length;
     const top = Math.min(...members.map((n) => n.y));
-    return { name: group.name.toUpperCase(), x: clamp(meanX, 80, 820), y: top - GROUP_LABEL_GAP };
+    return { name: group.name, x: clamp(meanX, 80, 820), y: top - GROUP_LABEL_GAP };
   });
 
   return {

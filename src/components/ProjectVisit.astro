@@ -200,7 +200,7 @@ const projectPath = (id: string) => withBase(`projects/${id}/`);
 
   h1 {
     margin: 0;
-    font-size: 1.9rem;
+    font-size: var(--s-title);
     font-weight: 400;
     line-height: 1.1;
     letter-spacing: -0.01em;
@@ -208,7 +208,7 @@ const projectPath = (id: string) => withBase(`projects/${id}/`);
 
   .v-one {
     margin: 0;
-    font-size: 1.05rem;
+    font-size: var(--s-lede);
     line-height: 1.45;
   }
 
@@ -263,7 +263,7 @@ const projectPath = (id: string) => withBase(`projects/${id}/`);
   .v-text p,
   .v-body :global(p) {
     margin: 0;
-    font-size: 0.95rem;
+    font-size: var(--s-body);
     line-height: 1.6;
     color: color-mix(in srgb, var(--ink) 84%, var(--dim));
   }
@@ -289,7 +289,7 @@ const projectPath = (id: string) => withBase(`projects/${id}/`);
     padding: 3px 8px;
     border: 1px solid var(--faint);
     border-radius: var(--radius-1);
-    font-size: 0.8rem;
+    font-size: var(--s-cap);
     text-decoration: none;
     transition: border-color var(--dur-fast);
   }

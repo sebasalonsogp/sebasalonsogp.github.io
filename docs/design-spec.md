@@ -45,9 +45,12 @@ Measured contrast on `--void`: ink 16.6:1, dim 6.9:1, sol 12.6:1. Never dim text
 | Body    | Schibsted Grotesk           | All running text, labels, skill and planet names.                                        |
 | Data    | IBM Plex Mono               | Only dates, numbers, code and tiny eyebrow labels.                                       |
 
-Scale: h1 `clamp(2.05rem, 3.7vw, 3.35rem)`, h2 `clamp(1.85rem, 3.2vw, 2.6rem)`, body 1rem,
-lede 1.125rem, small 0.875rem, caption 0.75rem. Nothing under 12 px on desktop; on phones
-only chart data labels may reach 11 px. `text-wrap: balance` on headings.
+Scale: h1 `clamp(2.05rem, 3.7vw, 3.35rem)`, h2 `clamp(1.85rem, 3.2vw, 2.6rem)`, title
+1.875rem (panel, role and card titles, the email), h3 1.5rem, h4 1.25rem (project rows),
+lede 1.125rem, body 1rem, small 0.875rem, caption 0.75rem; no sizes off this scale (UI
+polish, 2026-12-08). Nothing under 12 px on desktop; on phones only chart data labels may
+reach 11 px. `text-wrap: balance` on headings. Labels are sentence case, never uppercase;
+mono labels track at 0.02em.
 
 Applied in slice 2.3: mono covers dates, years, counts, profile handles, eyebrow labels and
 the "Resume · PDF" tag only; skill tags, section facts, captions, the visit panel's back and
@@ -83,7 +86,9 @@ All tokens live in `src/styles/tokens.css`; values taken from the concept.
 ## Layout
 
 - Content width 1120 px; side gutter `max(16px, env(safe-area-inset-*))`.
-- Section header: `h2` left, short fact or "How to read this" right, rule underneath.
+- Section header: `h2` left, short fact or "How to read this" (dim, underlined) right, rule
+  underneath. Amber marks one primary action per screen (hero tour, Copy email, Land), the
+  star, live demos and selection; "Play the timeline" is an outlined button.
 - Section order: Hero (system) → Projects → Experience → Skills → Contact → Footer.
 - Nav: name (left); Projects, Experience, Skills, Contact, **Resume** (outlined) right.
   Phones hide the links and keep the name.
@@ -147,7 +152,7 @@ All tokens live in `src/styles/tokens.css`; values taken from the concept.
 - Labels (`labels.ts`, slice 3.3) are HTML over the canvas: planet labels are links to the
   project pages (name 12.5 px body weight 500; "Mon YYYY · live" in mono at 12 px, desktop
   only, instead of the concept's 10.5 px, per the type rule), placed outside the planet,
-  flipped to stay on screen and nudged down to avoid each other. "SEBASTIAN" (mono, --sol)
+  flipped to stay on screen and nudged down to avoid each other. "Sebastian" (mono, --sol)
   sits under the star; "Earlier work · 2023–25" (years from the earlier repos) at the front of
   the belt, kept on screen horizontally and hidden within 70 px of the hero's bottom. Small
   label text carries `--halo`. Keyboard order: intro first, then the planet labels.
@@ -227,7 +232,7 @@ one-liner.
 
 - Time left → right (2022 → now); lanes Research, Data science, Engineering, Leadership.
 - Role = horizontal bar for its duration; PadStats roles in `--sol`, others `--ink`.
-  Labels: title above (body 14 px), short org/date below (mono 11.5 px).
+  Labels: title above (body 14 px), short org/date below (mono 12 px, sentence case).
 - College band (`--cold` at 5.5%) to May 2025, two-line caption, selectable for degree
   details. Graduation dashed line. "NOW" line, dotted connector, light cone opening right,
   "Open to backend and ML-platform roles".
@@ -298,8 +303,8 @@ one-liner.
   spiral out from it most used first (46 units per √index, golden angle, stretched 1.25 ×
   0.85), then star-plus-label boxes are pushed apart vertically until none overlap, inside
   x 30–860, y 40–566. Labels flip left from x 760. Lines: Prim's shortest tree per group
-  (28 today). Group names centre above their stars. Labels are 14 units (group names mono
-  with 0.16em tracking, raised from the concept's 11 so they also clear 12 px), with a void
+  (28 today). Group names centre above their stars. Labels are 14 units (group names mono,
+  sentence case, raised from the concept's 11 so they also clear 12 px), with a void
   stroke halo; the SVG never draws narrower than 772 px, so every label is ≥ 12 px. The
   chart sits beside the overview (2.6 : 1) from 1180 px and stacks above it below that;
   under 804 px it scrolls with "Swipe the constellation sideways →". The overview is static
@@ -342,7 +347,8 @@ The timeline and constellation enhance these lists, which are always in the HTML
 
 - Header "Contact" + "Open to backend and ML-platform roles".
 - Email (display size) + "Copy email" + "Open in mail app"; Phone; Location; resume card
-  "Download my resume" (accent border); LinkedIn and GitHub rows.
+  "Download my resume" (hairline border; the download icon is its only accent); LinkedIn and
+  GitHub rows.
 - Implemented in 7.1: "Copy email" (shown only with JavaScript) writes to the clipboard and
   says "Copied"; without clipboard access it selects the address and says "Selected. Press
   ⌘C / Ctrl+C to copy." (shortcut by platform); the status clears after 2.4 s. The phone is

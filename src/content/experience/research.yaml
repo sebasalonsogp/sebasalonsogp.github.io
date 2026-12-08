@@ -6,7 +6,7 @@ lane: research
 start: 2023-09
 end: 2025-05
 label: ML research assistant · UM
-sublabel: SEP 2023 – MAY 2025
+sublabel: Sep 2023 – May 2025
 bullets:
   - Built PyTorch workflows to train and evaluate ResNet and DenseNet models on MNIST, FashionMNIST, CIFAR-10 and CIFAR-100.
   - Studied learned representations, training dynamics and neural collapse, and produced the statistical evidence and Matplotlib figures behind the paper’s claims about feature extractors and classifiers.

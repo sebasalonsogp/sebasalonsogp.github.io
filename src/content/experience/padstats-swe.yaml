@@ -7,7 +7,7 @@ start: 2025-06
 end: 2026-06
 highlight: true
 label: Founding software engineer
-sublabel: PADSTATS · JUN 2025 – JUN 2026
+sublabel: PadStats · Jun 2025 – Jun 2026
 note: Work that started during the internship and carried into the full-time role.
 bullets:
   - Architected and built a production property-intelligence platform on GCP with FastAPI, Cloud Run, PostgreSQL/PostGIS, BigQuery and Redis, behind valuation models, geospatial analytics and customer products.

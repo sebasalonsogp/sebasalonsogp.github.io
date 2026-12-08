@@ -66,7 +66,7 @@ test.describe('experience timeline', () => {
     expect(bars.map((b) => b.id).sort()).toEqual(roles.map((r) => r.id).sort());
     for (const role of roles) {
       const bar = bars.find((b) => b.id === role.id)!;
-      const lane = lanes.find((l) => l.label === role.lane.toUpperCase());
+      const lane = lanes.find((l) => l.label === role.lane);
       expect(lane, role.lane).toBeDefined();
       // A role sits on its lane's first row, or on a row stacked below it.
       const next = lanes.find((l) => l.y > lane!.y);

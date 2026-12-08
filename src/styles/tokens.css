@@ -31,7 +31,10 @@
   --s-small: 0.875rem;
   --s-body: 1rem;
   --s-lede: 1.125rem;
+  /* Display steps (Newsreader): row titles, then panel and card titles. */
+  --s-h4: 1.25rem;
   --s-h3: 1.5rem;
+  --s-title: 1.875rem;
   --s-h2: clamp(1.85rem, 3.2vw, 2.6rem);
   --s-h1: clamp(2.05rem, 3.7vw, 3.35rem);
 

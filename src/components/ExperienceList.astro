@@ -153,14 +153,14 @@ const key = [
 
   h3 {
     margin: 6px 0 8px;
-    font-size: 1.9rem;
+    font-size: var(--s-title);
     font-weight: 380;
     line-height: 1.15;
   }
 
   .org,
   .note {
-    font-size: 0.95rem;
+    font-size: var(--s-body);
     color: var(--dim);
   }
 
@@ -198,7 +198,7 @@ const key = [
     padding: 4px 9px;
     border: 1px solid var(--faint);
     border-radius: var(--radius-1);
-    font-size: 0.8rem;
+    font-size: var(--s-cap);
     text-decoration: none;
     transition:
       border-color var(--dur-fast),

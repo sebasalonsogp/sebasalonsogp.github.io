@@ -26,7 +26,7 @@ const coneX = t.now.x + t.now.cone.width;
 
 <div class="timeline">
   <div class="wl-ctl" hidden data-timeline-controls>
-    <button class="btn btn-primary" type="button" aria-controls="timeline-chart" data-play>
+    <button class="btn" type="button" aria-controls="timeline-chart" data-play>
       Play the timeline
     </button>
     <div class="wl-bar" hidden data-play-bar>
@@ -100,7 +100,7 @@ const coneX = t.now.x + t.now.cone.width;
           points={`${t.now.x},${t.now.y} ${coneX},${t.now.y - t.now.cone.height} ${coneX},${t.now.y + t.now.cone.height}`}
         />
         <text class="sol" x={t.now.labelX} y={t.now.titleY} text-anchor="middle">
-          FUTURE LIGHT CONE
+          Future light cone
         </text>
         {t.now.availability.map(({ text, y }) => (
           <text class="avail" x={t.now.labelX} y={y} text-anchor="middle">
@@ -109,7 +109,7 @@ const coneX = t.now.x + t.now.cone.width;
         ))}
         <line class="now-line" x1={t.now.x} y1={t.top} x2={t.now.x} y2={t.bottom} />
         <text class="sol" x={t.now.x} y="50" text-anchor="middle">
-          NOW
+          Now
         </text>
         {t.now.from !== null && (
           <line class="connector" x1={t.now.from} y1={t.now.y} x2={t.now.x} y2={t.now.y} />
@@ -188,6 +188,9 @@ const coneX = t.now.x + t.now.cone.width;
   .figwrap {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    /* Phones scroll the chart: a thin scrollbar in the page's greys, not the system one. */
+    scrollbar-width: thin;
+    scrollbar-color: var(--faint) transparent;
   }
 
   .figwrap:focus-visible {
@@ -219,29 +222,29 @@ const coneX = t.now.x + t.now.cone.width;
   .sub {
     fill: var(--dim);
     font-family: var(--f-data);
-    font-size: 11.5px;
-    letter-spacing: 0.04em;
+    font-size: 12px;
+    letter-spacing: 0.02em;
   }
 
   .lane-label {
     fill: var(--dim);
     font-family: var(--f-data);
-    font-size: 11.5px;
-    letter-spacing: 0.08em;
+    font-size: 12px;
+    letter-spacing: 0.02em;
   }
 
   .cold {
     fill: var(--cold);
     font-family: var(--f-data);
-    font-size: 11px;
-    letter-spacing: 0.06em;
+    font-size: 12px;
+    letter-spacing: 0.02em;
   }
 
   .sol {
     fill: var(--sol);
     font-family: var(--f-data);
-    font-size: 11px;
-    letter-spacing: 0.08em;
+    font-size: 12px;
+    letter-spacing: 0.02em;
   }
 
   .lab,

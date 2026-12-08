@@ -102,8 +102,7 @@ main:focus {
   margin: 0;
   font-family: var(--f-data);
   font-size: var(--s-cap);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--dim);
   text-shadow: var(--halo);
 }
@@ -130,7 +129,7 @@ main:focus {
   background: color-mix(in srgb, var(--void) 70%, transparent);
   color: var(--ink);
   font-family: var(--f-body);
-  font-size: 0.95rem;
+  font-size: var(--s-body);
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;

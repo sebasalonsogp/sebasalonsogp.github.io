@@ -537,6 +537,21 @@ scrolls up and opens the visit` timed out in Chromium and passed on retry (watch
   run only `a11y`, `home`, `projects`, `journey`, `not-found`, `contact` (34 each, from ~122).
   Local: 189 passed, 2 skipped in 2.2 min (was 364 / 5 in ~9 min).
 
+## UI review fixes (2026-12-08, branch `fix/visit-polish`)
+
+- Unslop review of the live site: light polish, no template signs. Sebastian chose the phone
+  bug, then items 1–5. Findings 6–10 (duplicate skill views, earlier-work names, visit
+  chips and moon overlap, phone Resume link, small copy) are open for his review.
+- Bug: on phones the 16:10 preview spilled over "Land" (and caught its taps at 430 px). The
+  sheet's auto grid rows shrank to its capped height; `grid-auto-rows: max-content` now,
+  and the sheet scrolls. Test in `visit.spec.ts` checks no panel item overlaps the next.
+- Polish: labels sentence case (CSS, two `toUpperCase()`, experience/education sublabels);
+  amber kept to one primary action per screen ("How to read this" dim, resume card hairline,
+  Play outlined); every font size on the token scale (new `--s-h4`, `--s-title`; timeline
+  labels 12 px); thin grey scrollbars on the phone charts. The timeline's sublabel width
+  estimate was low (6.9 → 7.45 px), so "Founding software engineer" now gets its own row.
+- Checked at 1440×900 and 390×844 in Chrome. verify clean; 190 passed, 2 skipped.
+
 ## Next task
 
 Phase 8 checkpoint (release candidate): Sebastian works through `docs/release-candidate.md`.

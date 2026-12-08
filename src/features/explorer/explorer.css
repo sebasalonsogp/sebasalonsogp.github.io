@@ -63,7 +63,7 @@
 }
 
 .hero .planet-label .name {
-  font-size: 0.78rem;
+  font-size: var(--s-cap);
   font-weight: 500;
   line-height: 1.25;
   transition: color var(--dur-fast);
@@ -92,8 +92,7 @@
   justify-content: center;
   font-family: var(--f-data);
   font-size: var(--s-cap);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: color-mix(in srgb, var(--sol) 85%, transparent);
   text-shadow: var(--halo);
 }
@@ -101,8 +100,7 @@
 .hero .belt-label {
   font-family: var(--f-data);
   font-size: var(--s-cap);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   color: var(--dim);
   text-shadow: var(--halo);
 }
@@ -217,7 +215,7 @@
 }
 
 .explorer-visit .v-title {
-  font-size: 1.9rem;
+  font-size: var(--s-title);
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.01em;
@@ -229,7 +227,7 @@
 }
 
 .explorer-visit .v-one {
-  font-size: 1.05rem;
+  font-size: var(--s-lede);
   line-height: 1.45;
 }
 
@@ -257,7 +255,7 @@
 
 .explorer-visit .v-body {
   min-height: 5.2em;
-  font-size: 0.95rem;
+  font-size: var(--s-body);
   line-height: 1.6;
   color: color-mix(in srgb, var(--ink) 84%, var(--dim));
 }
@@ -284,7 +282,7 @@
   padding: 3px 8px;
   border: 1px solid var(--faint);
   border-radius: var(--radius-1);
-  font-size: 0.8rem;
+  font-size: var(--s-cap);
   text-decoration: none;
   transition: border-color var(--dur-fast);
 }
@@ -326,7 +324,7 @@
   }
 
   .explorer-visit .v-title {
-    font-size: 1.65rem;
+    font-size: var(--s-h3);
   }
 }
 

@@ -58,10 +58,15 @@ const { items, summary = 'How to read this', placement = 'down', class: classNam
     cursor: pointer;
     list-style: none;
     font-size: var(--s-small);
-    color: var(--sol);
+    color: var(--dim);
     text-decoration: underline;
     text-underline-offset: 0.25em;
-    text-decoration-color: color-mix(in srgb, var(--sol) 50%, transparent);
+    text-decoration-color: var(--faint);
+  }
+
+  summary:hover,
+  details[open] summary {
+    color: var(--ink);
   }
 
   summary::-webkit-details-marker {

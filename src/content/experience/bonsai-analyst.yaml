@@ -6,7 +6,7 @@ lane: data
 start: 2024-01
 end: 2024-09
 label: Analyst
-sublabel: BONSAI
+sublabel: Bonsai
 note: Neuroscience division.
 bullets:
   - Built computer-vision pipelines that automate processing and data extraction from microscope images.
