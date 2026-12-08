@@ -226,6 +226,38 @@ test.describe('landing previews', () => {
     await preview.click();
     await expect(page.locator('dialog.lb')).toHaveAttribute('open', '');
   });
+
+  test('on phones nothing in the panel overlaps, so the preview never covers Land', async ({
+    page,
+  }) => {
+    // The sheet's height is capped; its rows once shrank under the 16:10 preview, which then
+    // spilled over the Land button (and caught its taps at 430 px).
+    for (const [width, height] of [
+      [390, 844],
+      [430, 932],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      await expect(hero(page)).toHaveAttribute('data-explorer', 'static', { timeout: 10_000 });
+      for (const { id } of (await mediaCounts(page)).filter((p) => p.media > 0)) {
+        await page.locator(`.planet-label[data-project="${id}"]`).click();
+        await expect(page.locator('.explorer-visit .v-media')).toBeVisible();
+        const boxes = await page.locator('.explorer-visit > :not([hidden])').evaluateAll((els) =>
+          els
+            .map((el) => el.getBoundingClientRect())
+            .filter((r) => r.height > 0)
+            .map((r) => [r.top, r.bottom]),
+        );
+        for (let i = 1; i < boxes.length; i++) {
+          expect(boxes[i]![0], `${id} at ${width} px, item ${i}`).toBeGreaterThanOrEqual(
+            boxes[i - 1]![1] - 0.5,
+          );
+        }
+        await page.keyboard.press('Escape');
+        await expect(page.locator('.explorer-visit')).not.toHaveClass(/is-open/);
+      }
+    }
+  });
 });
 
 test.describe('routes and history', () => {

@@ -137,6 +137,10 @@
   max-height: calc(100% - 104px);
   overflow: auto;
   display: grid;
+  /* Rows keep their content's height and the panel scrolls. Auto rows shrink to fit the
+     capped height, and the 16:10 preview (overflow hidden, so no minimum) then spilled over
+     the Land button on phones. */
+  grid-auto-rows: max-content;
   gap: 14px;
   padding: 22px 24px 18px;
   background: color-mix(in srgb, var(--void-2) 88%, transparent);
