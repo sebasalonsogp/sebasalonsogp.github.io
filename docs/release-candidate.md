@@ -52,6 +52,11 @@ Tick these on real hardware; anything that fails becomes a fix before Phase 9.
 - [ ] **Sharing:** paste the home URL and a project URL into LinkedIn's Post Inspector and a
       chat app; the card, title and description appear (`noindex` does not block previews).
 
+### Performance (by hand since 2026-12-08)
+
+- [ ] `npm run build && npm run lighthouse` passes (LCP ≤ 2.5 s, CLS ≤ 0.1) after any
+      change to media, fonts, scripts or the scene, and once more right before launch.
+
 ### Settings
 
 - [ ] GitHub repository → Settings → Actions → General → "Allow GitHub Actions to create

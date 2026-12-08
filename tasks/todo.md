@@ -77,5 +77,6 @@ before ending a session.
 ## Phase 9 — Launch
 
 - [ ] 9.1 Final content review and missing screenshots.
-- [ ] 9.2 Remove `noindex`, domain, tag v1.0.0.
+- [ ] 9.2 Remove `noindex`, domain, tag v1.0.0. First run `npm run lighthouse` (not in CI
+      since 2026-12-08; also after performance-sensitive changes).
 - [x] 9.3 Live verification and rollback notes (`docs/deployment.md`; run at launch).

@@ -64,7 +64,9 @@ On the live URL:
 ## Launch (Phase 9)
 
 1. **Content** (9.1): apply the decisions in `docs/release-candidate.md`; if the hero or
-   projects changed, `npm run og` and rebuild.
+   projects changed, `npm run og` and rebuild. Then `npm run build && npm run lighthouse`:
+   LCP ≤ 2.5 s and CLS ≤ 0.1 on `/` and Eigenflow. CI no longer runs it (since 2026-12-08),
+   so also run it after any change that could slow the site (media, fonts, scripts, scene).
 2. **Indexing** (9.2): set `indexable = true` in `src/data/site.ts`. That removes `noindex`
    from every page except the 404, and the SEO tests follow the switch. Merge to `main`;
    the deploy runs every check first.
