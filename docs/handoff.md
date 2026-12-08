@@ -510,6 +510,33 @@ scrolls up and opens the visit` timed out in Chromium and passed on retry (watch
   unchanged. Test `explore framing` projects the belt edge with Three.js at seven hero sizes
   and three tilts (fails on the old framing: 742 px in a 736 px hero). 364 passed, 5 skipped.
 
+## Content review document (2026-11-06)
+
+- Sebastian chose a Word document for reviewing website wording and leaving comments.
+- Local review asset: `../assets/content-review/2026-11-06/Portfolio copy review.docx`
+  (relative to the repository root); that folder also contains instructions and the captured
+  text in `copy-snapshot.json`. It is outside the public Git repository.
+- Covers the current main copy, five projects, seven roles, education, skills, contact,
+  interface/help text, media captions/alt text and search descriptions. Snapshot: `eb55c81`.
+- Original wording retained; two native guide comments. Source passages, XML integrity and
+  comment anchors checked. Page rendering was unavailable (no bundled LibreOffice or Word
+  on this Windows runtime), so visual pagination is unverified.
+- Next for this review: Sebastian annotates the Word file; the next agent reads comments
+  and tracked changes and maps them back to the listed source fields. No website text,
+  application code, launch settings or deployment was changed by this review task.
+
+## CI trimmed (2026-12-08)
+
+- Asked by Sebastian: keep only checks that matter for this site. Deploys took 11–13 min,
+  of which browser tests 9 min and Lighthouse 2.5 min.
+- Removed from CI: Lighthouse (now `npm run lighthouse` by hand; LCP/CLS budgets unchanged),
+  the no-op `playwright install` step, and the weekly data job's own build check (the PR
+  and deploy checks cover it). `npm audit` now omits dev dependencies, which never ship (a
+  `ws` advisory via Lighthouse had blocked CI; `ws` also bumped in `b39adba`).
+- Playwright: every test in Chromium (no-WebGL paths are stubbed there); Firefox and WebKit
+  run only `a11y`, `home`, `projects`, `journey`, `not-found`, `contact` (34 each, from ~122).
+  Local: 189 passed, 2 skipped in 2.2 min (was 364 / 5 in ~9 min).
+
 ## Next task
 
 Phase 8 checkpoint (release candidate): Sebastian works through `docs/release-candidate.md`.

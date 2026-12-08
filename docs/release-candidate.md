@@ -13,15 +13,15 @@ the ray-traced black hole; the 404; search and sharing metadata, sitemap, robots
 and a sharing card per page; the weekly GitHub-data refresh. Without WebGL, JavaScript or
 motion the site stays complete and readable.
 
-## What every push checks (CI, then deploy only when green)
+## What every push checks (CI, then deploy only when green; trimmed 2026-12-08)
 
-| Gate                                              | Now                                                                                                                          |
-| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Format, types, build                              | `npm run verify`: 0 errors, 0 warnings, 0 hints                                                                              |
-| Dependency audit                                  | `npm audit --audit-level=high`: clean                                                                                        |
-| Size budgets                                      | initial JS 9.6 / 60 KB gzip; explorer 140 / 200 KB gzip; heaviest visit 1.52 / 2 MB                                          |
-| Browser tests                                     | 122 Playwright tests in Chromium, Firefox and WebKit (363 pass, 3 skip), with axe WCAG 2.2 AA, target-size and journey tests |
-| Lighthouse (mobile, slow 4G, 4× CPU, median of 3) | home LCP 0.83 s, CLS 0.003; Eigenflow LCP 2.10 s, CLS 0 (budgets 2.5 s / 0.1)                                                |
+| Gate                                       | Now                                                                                                                                                            |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Format, types, build                       | `npm run verify`: 0 errors, 0 warnings, 0 hints                                                                                                                |
+| Dependency audit                           | `npm audit --omit=dev --audit-level=high` (shipped dependencies): clean                                                                                        |
+| Size budgets                               | initial JS 9.6 / 60 KB gzip; explorer 140 / 200 KB gzip; heaviest visit 1.52 / 2 MB                                                                            |
+| Browser tests                              | 123 Playwright tests in Chromium; the 34 accessibility, layout, keyboard and journey tests also in Firefox and WebKit (189 pass, 2 skip), with axe WCAG 2.2 AA |
+| Lighthouse (by hand, `npm run lighthouse`) | 2026-12-08: home LCP 1.16 s, CLS 0.003; Eigenflow LCP 2.05 s, CLS 0 (budgets 2.5 s / 0.1)                                                                      |
 
 CI runs in the Playwright container (no apt mirror). Records: `docs/accessibility-audit.md`,
 `docs/browser-device-pass.md`, `docs/handoff.md`.
@@ -84,6 +84,6 @@ Tick these on real hardware; anything that fails becomes a fix before Phase 9.
 
 - With no JavaScript, Eigenflow's project page stacks its three media items before the text
   on phones (with JavaScript the visit shows one preview at a time).
-- CI's Lighthouse TBT is ~0.7 s on its GPU-less runner (not budgeted; ~0.2–0.8 s with a GPU).
+- Lighthouse TBT is ~0.7 s on a GPU-less machine (not budgeted; ~0.2–0.8 s with a GPU).
 - Playwright's Windows WebKit cannot load the WebM demo, so the Eigenflow page is not tested
   in WebKit with the explorer; covered by the Safari check above.

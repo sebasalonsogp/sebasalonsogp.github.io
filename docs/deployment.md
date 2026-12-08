@@ -30,9 +30,11 @@ paths. No SPA rewrites are needed.
 ## Workflows
 
 - `.github/workflows/ci.yml` — in the Playwright container: format, Astro + TypeScript
-  checks, build, size budgets, `npm audit`, Playwright + axe in Chromium, Firefox and WebKit,
-  and the Lighthouse budgets (results in the job summary). Runs on pull requests and manual
-  dispatch, and is reusable (`workflow_call`).
+  checks, build, size budgets, `npm audit` of shipped dependencies, and Playwright + axe
+  (every test in Chromium; accessibility, layout, keyboard and journey tests also in Firefox
+  and WebKit). About 5 minutes. Runs on pull requests and manual dispatch, and is reusable
+  (`workflow_call`). Lighthouse is not in CI: run `npm run lighthouse` locally after
+  performance-sensitive changes and before launch.
 - `.github/workflows/github-data.yml` — Mondays and on demand: refreshes
   `src/data/github.json` and opens a pull request when it changed (docs/content.md).
 - `.github/workflows/deploy.yml` — on push to `main` (and manual dispatch):
@@ -48,7 +50,7 @@ paths. No SPA rewrites are needed.
 
 ## After each deploy
 
-The deploy job's summary has the Lighthouse table. Then, on the live URL:
+On the live URL:
 
 - [ ] Home loads; the sky twinkles and the solar system turns; no console errors.
 - [ ] A project URL loads directly, survives a refresh, and Back returns to the system.

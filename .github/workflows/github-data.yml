@@ -1,9 +1,9 @@
 name: Refresh GitHub data
 
 # Weekly: re-measure each project's last commit and lines of code (scripts/sync-github.mjs)
-# and, when they changed, push a branch and open a pull request. Merging it deploys as usual
-# (deploy.yml runs the full checks). Pull requests opened with GITHUB_TOKEN do not start other
-# workflows, so this job checks the site still builds within budget before pushing.
+# and, when they changed, push a branch and open a pull request. Its CI run waits for approval
+# in the Actions tab (GitHub holds runs on pull requests the bot opens); merging deploys only
+# after deploy.yml's full checks pass.
 on:
   schedule:
     - cron: '17 6 * * 1' # Mondays, 06:17 UTC
@@ -45,9 +45,6 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
             { echo '```diff'; git diff -- src/data/github.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           fi
-      - name: Check the site with the new data
-        if: steps.diff.outputs.changed == 'true'
-        run: npm run format:check && npm run check && npm run build && npm run budgets
       - name: Push a branch and open (or update) the pull request
         if: steps.diff.outputs.changed == 'true'
         env:
@@ -63,7 +60,7 @@ jobs:
             echo "Updated the open pull request." >> "$GITHUB_STEP_SUMMARY"
           elif gh pr create --base main --head "$branch" \
             --title 'Refresh GitHub data' \
-            --body 'Weekly refresh of `src/data/github.json` (last commit, lines of code) by `npm run sync:github`. The site was type-checked, built and checked against its size budgets with the new data; merging deploys with the full checks.'; then
+            --body 'Weekly refresh of `src/data/github.json` (last commit, lines of code) by `npm run sync:github`. Approve its CI run in the Actions tab; merging deploys only after the full checks pass.'; then
             echo "Opened a pull request." >> "$GITHUB_STEP_SUMMARY"
           else
             # Needs "Allow GitHub Actions to create and approve pull requests" in the repository's

@@ -2,6 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4322;
 const baseURL = `http://127.0.0.1:${PORT}`;
+const CROSS_BROWSER = /[\\/](a11y|home|projects|journey|not-found|contact)\.spec\.ts$/;
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -15,10 +16,13 @@ export default defineConfig({
     baseURL,
     trace: 'retain-on-failure',
   },
+  // Every behaviour is tested in Chromium (no-WebGL paths are stubbed there too). Firefox and
+  // WebKit run only what catches engine differences: accessibility, layout, keyboard and the
+  // end-to-end journeys. The rest repeated the same logic at 2.5× the time.
   projects: [
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
-    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
-    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] }, testMatch: CROSS_BROWSER },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] }, testMatch: CROSS_BROWSER },
   ],
   // Tests run against the production build, as GitHub Pages serves it.
   webServer: {
