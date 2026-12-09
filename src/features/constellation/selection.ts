@@ -114,6 +114,7 @@ export function enhanceConstellation(section: HTMLElement): { dispose(): void } 
       .filter(visible)
       .sort((a, b) => data.skills[b]!.count - data.skills[a]!.count || a.localeCompare(b));
     eyebrow.textContent = 'Overview';
+    eyebrow.hidden = true;
     clear.hidden = true;
     title.textContent = plural(pool.length, 'skill');
     const groupCount = data.groups.filter((g) => g.some(visible)).length;
@@ -136,6 +137,7 @@ export function enhanceConstellation(section: HTMLElement): { dispose(): void } 
       star.setAttribute('aria-pressed', String(other === name));
     }
     eyebrow.textContent = 'Selected skill';
+    eyebrow.hidden = false;
     clear.hidden = false;
     title.textContent = name;
     count.textContent = [

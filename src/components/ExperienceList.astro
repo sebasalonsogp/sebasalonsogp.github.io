@@ -43,7 +43,8 @@ const key = [
       {newestFirst.map(({ id, data }) => (
         <li class="entry" id={`role-${id}`}>
           <div class="meta">
-            <p class="eyebrow">{lanes[data.lane]}</p>
+            {/* The lane is the timeline row it sits on; said for screen readers only. */}
+            <p class="lane sr-only">{lanes[data.lane]}</p>
             <h3>{data.title}</h3>
             <p class="org">
               {data.org} · {data.place}
@@ -175,9 +176,10 @@ const key = [
     margin: 0;
   }
 
+  /* Every h3 on the page uses the h3 step (24 px), so one level reads as one size. */
   h3 {
     margin: 6px 0 8px;
-    font-size: var(--s-title);
+    font-size: var(--s-h3);
     font-weight: 380;
     line-height: 1.15;
   }

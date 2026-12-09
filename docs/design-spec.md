@@ -47,7 +47,8 @@ Measured contrast on `--void`: ink 16.6:1, dim 6.9:1, sol 12.6:1. Never dim text
 | Data    | IBM Plex Mono               | Only dates, numbers, code and tiny eyebrow labels.                                                                                                                   |
 
 Scale: h1 `clamp(2.05rem, 3.7vw, 3.35rem)`, h2 `clamp(1.85rem, 3.2vw, 2.6rem)`, title
-1.875rem (panel, role and card titles, the email), h3 1.5rem, h4 1.25rem (project rows),
+1.875rem (panel and card titles, the email, key figures), h3 1.5rem (every h3: project rows,
+role titles, the skills count),
 lede 1.125rem, body 1rem, small 0.875rem, caption 0.75rem; no sizes off this scale (UI
 polish, 2026-12-08). Nothing under 12 px on desktop; on phones only chart data labels may
 reach 11 px. `text-wrap: balance` on headings. Labels are sentence case, never uppercase;
@@ -231,7 +232,9 @@ the home page link here; the whole row is the target and the open project is hig
 
 ## Projects list
 
-Rows (each links to its project page): month · name (display) · domain dot + label · one-liner · status ("Live demo" in
+Rows (each links to its project page): preview (16:10, the first screenshot or a video's
+poster; without media, the project's planet drawn in its domain colour) · month · name
+(display) · domain dot + label · one-liner · status ("Live demo" in
 accent or "In development"). Section fact: "5 solo builds · 4 live demos". "Earlier work"
 links to older repositories with years, under readable names (course documents and small
 scripts left out). Phones stack: date + status, name, domain,
@@ -378,7 +381,7 @@ The timeline and constellation enhance these lists, which are always in the HTML
 - Black hole: ray-traced Schwarzschild lensing, thin disk from r = 3 to 8.8 (Rs = 1),
   Doppler-brightened, slow differential rotation, amber palette. Desktop: backdrop to the
   right, ~82 vw wide, faded under the left column. Phone: banner above the heading.
-  Caption "Ray-traced live in your browser", centred under the hole.
+  No caption (dropped 2026-12-09: it explained the effect rather than adding information).
 - Implemented in 7.2 (`src/features/blackhole/`): the concept's shader as is (GLSL ES 1.00,
   WebGL 1), one full-screen triangle. The module (2.7 KB gzip) loads when Contact is within
   600 px; the figure is `hidden` in the HTML, laid out invisibly (`data-pending`) while it

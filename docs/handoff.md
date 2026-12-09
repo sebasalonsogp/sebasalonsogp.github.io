@@ -598,6 +598,17 @@ scrolls up and opens the visit` timed out in Chromium and passed on retry (watch
   5. Skill list: compact rows per group (780 → 441 px); hovering a name lights its star.
 - Tests: glide (all browsers), star colour, key terms. verify clean; 198 passed, 2 skipped.
 
+## design-taste pass (2026-12-09, branch `feat/taste-pass`)
+
+- Ran tasteskill's copy-lint (0 FAIL; WARN 18 eyebrow labels) and consistency checker on the
+  build. Most of its FAILs are its company-site house style (one section per screen, no dark
+  or effect pages for "service" sites) and were not applied; see the report in the session.
+- Applied (Sebastian chose 1–4): project rows show a preview (first screenshot or poster;
+  SVD Lens its CSS planet until a screenshot exists); labels that repeated their heading
+  removed (role lane now sr-only, "Overview", skill group labels and "Earlier work" as text);
+  every h3 at `--s-h3` (`--s-h4` removed); tour button at the standard 44 px; black-hole
+  caption dropped. New test: every row has a preview. verify clean; 201 passed, 2 skipped.
+
 ## Next task
 
 Phase 8 checkpoint (release candidate): Sebastian works through `docs/release-candidate.md`.

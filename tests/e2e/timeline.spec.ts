@@ -16,7 +16,7 @@ const listedRoles = (page: Page) =>
       const to = rest!.split(' · ')[0]!;
       return {
         id: entry.id.replace(/^role-/, ''),
-        lane: entry.querySelector('.eyebrow')!.textContent!.trim(),
+        lane: entry.querySelector('.lane')!.textContent!.trim(),
         start: month(from!),
         end: to === 'Present' ? null : month(to),
       };

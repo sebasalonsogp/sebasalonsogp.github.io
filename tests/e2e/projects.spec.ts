@@ -1,7 +1,25 @@
 import { expect, test } from '@playwright/test';
-import { hasHorizontalScroll, open, projectPaths, withoutWebGL2 } from './helpers';
+import { hasHorizontalScroll, mediaCounts, open, projectPaths, withoutWebGL2 } from './helpers';
 
 test.describe('project routes', () => {
+  test('every row shows a preview: its first screenshot, or its planet without one', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    for (const { id, media } of await mediaCounts(page)) {
+      const thumb = page.locator(`#projects .row[data-project-row="${id}"] .r-thumb`);
+      if (media > 0) {
+        const img = thumb.locator('img');
+        await img.scrollIntoViewIfNeeded();
+        await expect
+          .poll(() => img.evaluate((i: HTMLImageElement) => i.naturalWidth), { message: id })
+          .toBeGreaterThan(0);
+      } else {
+        await expect(thumb.locator('.planet'), id).toBeVisible();
+      }
+    }
+  });
+
   test('without the 3D scene, each project row opens its page', async ({ page }) => {
     // With WebGL2 the row opens the visit in place (visit.spec.ts); without it, the link.
     await withoutWebGL2(page);

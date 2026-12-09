@@ -49,7 +49,7 @@ const lists = [...(core ? [{ name: 'Core', skills: [core] }] : []), ...groups];
   <div class="groups">
     {lists.map((group) => (
       <div class="group">
-        <h3 class="eyebrow">{group.name}</h3>
+        <p class="g-name">{group.name}</p>
         <ul>
           {group.skills.map((skill) => (
             <li id={skillAnchor(skill.name)} class:list={{ frequent: skill.count >= FREQUENT }}>
@@ -94,8 +94,11 @@ const lists = [...(core ? [{ name: 'Core', skills: [core] }] : []), ...groups];
     border-bottom: 1px solid var(--rule);
   }
 
-  .group h3 {
+  /* The row's label, in the body face: a list caption, not a heading of its own. */
+  .g-name {
     margin: 0;
+    font-size: var(--s-small);
+    color: var(--dim);
   }
 
   ul {

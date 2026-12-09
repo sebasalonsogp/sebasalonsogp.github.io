@@ -10,7 +10,7 @@ const listedSkills = (page: Page) =>
       const count = (word: string) => Number(uses.match(new RegExp(`(\\d+) ${word}`))?.[1] ?? 0);
       return {
         name: li.querySelector('.name')!.textContent!.trim(),
-        group: li.closest('.group')!.querySelector('h3')!.textContent!.trim(),
+        group: li.closest('.group')!.querySelector('.g-name')!.textContent!.trim(),
         count: Number(li.querySelector('.mono')!.textContent),
         projects: count('project'),
         roles: count('role'),

@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { site } from '../data/site';
 import { domains } from '../data/taxonomy';
 import type { Project } from '../lib/content';
@@ -15,12 +16,23 @@ interface Props {
 const { projects, current } = Astro.props;
 const live = projects.filter((p) => p.data.demoUrl).length;
 const fact = `${projects.length} solo builds · ${live} live demos`;
+// Each row shows its first screenshot (a video's poster); a project without media shows its
+// planet, drawn in its domain colour, until a screenshot is added.
+const thumb = (media: Project['media']) =>
+  media[0] ? (media[0].type === 'image' ? media[0].image : media[0].poster) : undefined;
 ---
 
 <Section id="projects" title="Projects" fact={fact}>
   <ol class="index">
-    {projects.map(({ id, data, github }) => (
+    {projects.map(({ id, data, github, media }) => (
       <li class="row" data-project-row={id}>
+        <span class="r-thumb" aria-hidden="true">
+          {thumb(media) ? (
+            <Image src={thumb(media)!} alt="" width={240} widths={[120, 240]} sizes="120px" />
+          ) : (
+            <i class="planet" style={`--c:${domains[data.domain].color}`} />
+          )}
+        </span>
         <span class="r-year">
           <span class="sr-only">Last commit </span>
           <time datetime={github.lastCommit.slice(0, 7)}>{formatMonth(github.lastCommit)}</time>
@@ -47,7 +59,7 @@ const fact = `${projects.length} solo builds · ${live} live demos`;
   </ol>
 
   <div class="belt-note">
-    <h3 class="eyebrow">Earlier work</h3>
+    <p class="belt-title">Earlier work</p>
     <ul>
       {site.earlierWork.map(({ name, url, year }) => (
         <li>
@@ -69,11 +81,49 @@ const fact = `${projects.length} solo builds · ${live} live demos`;
 
   .row {
     display: grid;
-    grid-template-columns: 5rem minmax(0, 1.1fr) 11.5rem minmax(0, 2fr) 7.5rem;
+    grid-template-columns: 7.5rem 5rem minmax(0, 1.5fr) 11.5rem minmax(0, 1.8fr) 7.5rem;
     gap: 18px;
     align-items: baseline;
-    padding: 20px 8px;
+    padding: 16px 8px;
     border-top: 1px solid var(--rule);
+  }
+
+  /* The preview: a small 16:10 frame, centred against the row (not on its baseline). */
+  .r-thumb {
+    align-self: center;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--faint);
+    border-radius: var(--radius-2);
+    background: var(--void-2);
+  }
+
+  .r-thumb :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .row:hover .r-thumb :global(img) {
+    transform: scale(1.03);
+  }
+
+  /* No screenshot yet: the project's planet, lit from the upper left. */
+  .planet {
+    width: 38%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 34% 30%,
+      color-mix(in srgb, var(--c) 55%, #fff),
+      var(--c) 45%,
+      color-mix(in srgb, var(--c) 22%, var(--void)) 100%
+    );
+    box-shadow: 0 0 18px color-mix(in srgb, var(--c) 30%, transparent);
   }
 
   .row:first-child {
@@ -128,7 +178,7 @@ const fact = `${projects.length} solo builds · ${live} live demos`;
 
   .r-name {
     margin: 0;
-    font-size: var(--s-h4);
+    font-size: var(--s-h3);
     font-weight: 400;
     line-height: 1.25;
   }
@@ -175,6 +225,11 @@ const fact = `${projects.length} solo builds · ${live} live demos`;
     color: var(--dim);
   }
 
+  .belt-title {
+    margin: 0;
+    color: var(--dim);
+  }
+
   .belt-note ul {
     display: flex;
     flex-wrap: wrap;
@@ -208,22 +263,38 @@ const fact = `${projects.length} solo builds · ${live} live demos`;
 
   @media (max-width: 900px) {
     .row {
-      grid-template-columns: 4.6rem minmax(0, 1fr) auto;
+      grid-template-columns: 7.5rem 4.6rem minmax(0, 1fr) auto;
       row-gap: var(--sp-1);
     }
 
-    .r-dom {
+    .r-thumb {
+      grid-column: 1;
+      grid-row: 1 / span 3;
+      align-self: start;
+    }
+
+    .r-year {
       grid-column: 2;
+      grid-row: 1;
+    }
+
+    .r-name {
+      grid-column: 3;
+      grid-row: 1;
+    }
+
+    .r-dom {
+      grid-column: 3;
       grid-row: 2;
     }
 
     .r-one {
-      grid-column: 2;
+      grid-column: 3;
       grid-row: 3;
     }
 
     .r-status {
-      grid-column: 3;
+      grid-column: 4;
       grid-row: 1;
     }
 
@@ -234,13 +305,18 @@ const fact = `${projects.length} solo builds · ${live} live demos`;
 
   @media (max-width: 600px) {
     .row {
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: 6.5rem minmax(0, 1fr) auto;
       grid-template-areas:
-        'year status'
-        'name name'
-        'dom dom'
-        'one one';
+        'thumb year status'
+        'thumb name name'
+        'dom dom dom'
+        'one one one';
       row-gap: 6px;
+    }
+
+    .r-thumb {
+      grid-area: thumb;
+      align-self: start;
     }
 
     .r-year {

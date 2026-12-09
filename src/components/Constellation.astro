@@ -146,7 +146,8 @@ const description =
 
   <div class="overview" id="constellation-panel" data-panel>
     <div class="panel-head">
-      <p class="eyebrow" data-panel-eyebrow>
+      {/* Says "Selected skill" during a selection; the overview needs no label over its count. */}
+      <p class="eyebrow" data-panel-eyebrow hidden>
         Overview
       </p>
       <button class="clear" type="button" hidden data-panel-clear>
@@ -303,7 +304,7 @@ const description =
   }
 
   .overview h3 {
-    font-size: var(--s-title);
+    font-size: var(--s-h3);
     font-weight: 400;
   }
 
