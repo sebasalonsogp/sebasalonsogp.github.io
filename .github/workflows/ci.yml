@@ -4,25 +4,25 @@ name: CI
 on:
   pull_request:
   workflow_call:
+    inputs:
+      pages:
+        description: Upload the checked build as the Pages artifact (deploy.yml sets this).
+        type: boolean
+        default: false
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# A newer push to the same ref cancels the older run's checks (deploy.yml guards the deploy).
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  quality:
+  static:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    # Playwright's image ships the browsers and their system libraries, so no step depends on
-    # the Ubuntu package mirror (its slowness cancelled two deploys). Keep the tag equal to
-    # @playwright/test in package.json; the digest pins it like the actions' SHAs.
-    container:
-      image: mcr.microsoft.com/playwright:v1.64.1-noble@sha256:7852dc5a7d72f5fe458a597d690f6c42fbc8e9e26ddfa95f8e6ef552558d9bbf
-      options: --user 1001 --ipc=host
+    timeout-minutes: 10
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -46,5 +46,38 @@ jobs:
       # Only what ships: dev tooling (Lighthouse, Playwright) never reaches the site.
       - name: Audit shipped dependencies
         run: npm audit --omit=dev --audit-level=high
+      # The build checked above is the one deployed; deploy.yml runs only if every job passes.
+      - name: Upload Pages artifact
+        if: inputs.pages
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+  e2e:
+    name: e2e (${{ matrix.shard }}/3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Playwright's image ships the browsers and their system libraries, so no step depends on
+    # the Ubuntu package mirror (its slowness cancelled two deploys). Keep the tag equal to
+    # @playwright/test in package.json; the digest pins it like the actions' SHAs.
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.1-noble@sha256:7852dc5a7d72f5fe458a597d690f6c42fbc8e9e26ddfa95f8e6ef552558d9bbf
+      options: --user 1001 --ipc=host
+    # Three runners split the suite (~6.5 min on one runner, ~2 min each).
+    strategy:
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
       - name: Run browser tests (Chromium; core pages also in Firefox and WebKit)
-        run: npm test
+        run: npm test -- --shard=${{ matrix.shard }}/3
