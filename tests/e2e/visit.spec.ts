@@ -159,6 +159,22 @@ test.describe('landing previews', () => {
     await expect(page.locator('.ld-cap')).not.toHaveText(firstCaption!);
   });
 
+  test('the panel and the preview share one bottom edge', async ({ page }) => {
+    const target = (await mediaCounts(page)).find((p) => p.media > 0);
+    test.skip(!target, 'No project with media');
+    await page.locator(`.planet-label[data-project="${target!.id}"]`).click();
+    await expect(page.locator('.explorer-visit')).toHaveClass(/is-open/);
+    // Once the panel's entrance (a sideways slide) has settled.
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const bottom = (s: string) => document.querySelector(s)!.getBoundingClientRect().bottom;
+          return Math.round(Math.abs(bottom('.explorer-visit') - bottom('.ld-screen')));
+        }),
+      )
+      .toBeLessThanOrEqual(1);
+  });
+
   test('the lightbox browses previews and Escape closes it before the visit', async ({ page }) => {
     const target = (await mediaCounts(page)).find((p) => p.media > 1);
     test.skip(!target, 'No project with several media items');

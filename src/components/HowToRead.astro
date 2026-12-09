@@ -69,6 +69,15 @@ const { items, summary = 'How to read this', placement = 'down', class: classNam
     color: var(--ink);
   }
 
+  /* Touch: a 44 px tall target without changing how the link looks. */
+  @media (pointer: coarse) {
+    summary {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+
   summary::-webkit-details-marker {
     display: none;
   }
@@ -83,20 +92,34 @@ const { items, summary = 'How to read this', placement = 'down', class: classNam
     display: grid;
     grid-template-columns: auto 1fr;
     gap: var(--sp-2) 14px;
-    background: color-mix(in srgb, var(--void-2) 94%, transparent);
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
     backdrop-filter: blur(8px);
     border: 1px solid var(--rule);
     border-radius: var(--radius-2);
     font-size: var(--s-small);
-    box-shadow: 0 18px 50px rgb(0 0 0 / 0.5);
+    box-shadow: var(--shadow-float);
   }
 
   .up dl {
     bottom: calc(100% + 12px);
+    transform-origin: bottom right;
   }
 
   .down dl {
     top: calc(100% + 10px);
+    transform-origin: top right;
+  }
+
+  /* Opens by settling into place from 97 %, never popping from nothing. */
+  details[open] dl {
+    animation: pop-in var(--dur-fast) var(--ease-out);
+  }
+
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      scale: 0.97;
+    }
   }
 
   dt {
@@ -116,6 +139,14 @@ const { items, summary = 'How to read this', placement = 'down', class: classNam
     dl {
       right: auto;
       left: 0;
+    }
+
+    .up dl {
+      transform-origin: bottom left;
+    }
+
+    .down dl {
+      transform-origin: top left;
     }
   }
 </style>

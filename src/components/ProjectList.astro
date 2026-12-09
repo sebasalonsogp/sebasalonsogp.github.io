@@ -193,6 +193,15 @@ const fact = `${projects.length} solo builds · ${live} live demos`;
     color: var(--sol);
   }
 
+  /* Touch: a 44 px tall target without changing how the link looks. */
+  @media (pointer: coarse) {
+    .belt-note :global(a) {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+
   .belt-note .mono {
     margin-left: var(--sp-1);
   }

@@ -4,6 +4,7 @@
 
 import { domains } from '../../data/taxonomy';
 import { formatMonth, skillAnchor } from '../../lib/format';
+import { placeIndicator } from '../motion/indicator';
 import type { SystemProject } from './system';
 
 export interface PanelHandlers {
@@ -126,6 +127,7 @@ export function createVisitPanel(hero: HTMLElement, handlers: PanelHandlers): Vi
       button.tabIndex = selected ? 0 : -1;
       if (selected && focus) button.focus();
     }
+    placeIndicator(tabs, tabButtons[which]);
     body.setAttribute('aria-labelledby', tabButtons[which].id);
     body.replaceChildren(el('p', undefined, project ? project[which] : ''));
   };

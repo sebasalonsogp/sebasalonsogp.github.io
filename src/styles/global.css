@@ -136,11 +136,24 @@ main:focus {
   transition:
     border-color var(--dur-fast),
     background var(--dur-fast),
-    color var(--dur-fast);
+    color var(--dur-fast),
+    scale var(--dur-fast) var(--ease-out);
 }
 
 .btn:hover {
   border-color: var(--dim);
+}
+
+/* Press feedback: controls give a little under the pointer or finger. Not the large preview
+   screens, where 3 % is a visible jump. */
+:where(.btn, button:not(.ld-screen, .v-media)):active:not(:disabled) {
+  scale: 0.97;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.btn, button):active {
+    scale: none;
+  }
 }
 
 .btn-primary {

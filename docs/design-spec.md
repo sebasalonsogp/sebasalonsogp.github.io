@@ -18,21 +18,22 @@ here, take it from the concept and add it to this file in the same change.
 
 ## Color tokens (single dark theme: "twilight sky, warm star")
 
-| Token         | Value     | Use                                         |
-| ------------- | --------- | ------------------------------------------- |
-| `--void`      | `#030408` | Page background                             |
-| `--void-2`    | `#0A0B12` | Panels, cards                               |
-| `--ink`       | `#E9EAF0` | Primary text                                |
-| `--dim`       | `#9297A8` | Secondary text                              |
-| `--faint`     | `#2F3342` | Borders, inactive marks                     |
-| `--rule`      | `#161923` | Dividers                                    |
-| `--sol`       | `#FFC27A` | Accent: actions, the star, highlights       |
-| `--sol-ink`   | `#1B1307` | Text on accent                              |
-| `--cold`      | `#B6BEE6` | Secondary accent: college band, "both" ring |
-| `--d-backend` | `#C9A27A` | Domain dot: backend & product               |
-| `--d-ml`      | `#B9A8D8` | Domain dot: machine learning                |
-| `--d-data`    | `#6FA7C4` | Domain dot: data science                    |
-| `--d-math`    | `#C7D6E6` | Domain dot: scientific computing            |
+| Token         | Value                                               | Use                                                        |
+| ------------- | --------------------------------------------------- | ---------------------------------------------------------- |
+| `--void`      | `#030408`                                           | Page background                                            |
+| `--void-2`    | `#0A0B12`                                           | Panels, cards                                              |
+| `--ink`       | `#E9EAF0`                                           | Primary text                                               |
+| `--dim`       | `#9297A8`                                           | Secondary text                                             |
+| `--faint`     | `rgb(200 208 235 / 0.22)` (≈ `#2F3342` on the void) | Borders, inactive marks                                    |
+| `--rule`      | `rgb(200 208 235 / 0.1)` (≈ `#161923` on the void)  | Dividers                                                   |
+| `--surface`   | `#10121B`                                           | Floating panels (visit, popovers), one step above the page |
+| `--sol`       | `#FFC27A`                                           | Accent: actions, the star, highlights                      |
+| `--sol-ink`   | `#1B1307`                                           | Text on accent                                             |
+| `--cold`      | `#B6BEE6`                                           | Secondary accent: college band, "both" ring                |
+| `--d-backend` | `#C9A27A`                                           | Domain dot: backend & product                              |
+| `--d-ml`      | `#B9A8D8`                                           | Domain dot: machine learning                               |
+| `--d-data`    | `#6FA7C4`                                           | Domain dot: data science                                   |
+| `--d-math`    | `#C7D6E6`                                           | Domain dot: scientific computing                           |
 
 Measured contrast on `--void`: ink 16.6:1, dim 6.9:1, sol 12.6:1. Never dim text below
 4.5:1 (focus/fade states included).
@@ -168,7 +169,8 @@ All tokens live in `src/styles/tokens.css`; values taken from the concept.
 - Camera: fly 1.9 s, hop between planets 2.3 s, return 1.5 s, eased; instant for reduced
   motion. Panel fades in after 0.75 s; landing screen after 0.95 s.
 - Panel (desktop: its right edge on the content column's, mirroring the preview's left edge, so
-  the two stay ~80 px apart on wide screens; phones: a bottom sheet whose rows keep their
+  the two stay ~80 px apart on wide screens; with a preview it sits on the preview's bottom
+  line, 56 px above the hero's edge, and grows upward, the caption hanging below the screen; phones: a bottom sheet whose rows keep their
   height and scroll): domain · month, "← Back to system Esc" (no Esc hints on touch screens),
   title, one-liner, tabs "The short version" / "Engineering log", actions ("Land: open the
   live demo ↗" primary + "Source code ↗", or "Read the source ↗"), stack names (plain mono
@@ -399,7 +401,14 @@ The timeline and constellation enhance these lists, which are always in the HTML
   ring; Esc closes lightbox, then visit, then playback.
 - Semantic HTML holds all text; canvases are `aria-hidden` with HTML equivalents.
 - Pointer targets are effectively ≥ 24×24 px (WCAG 2.5.8): sized, padded, or given an
-  invisible hit area (planet labels, constellation stars); `a11y.spec.ts` checks it.
+  invisible hit area (planet labels, constellation stars); `a11y.spec.ts` checks it. On touch
+  screens (`pointer: coarse`) small text links (stack names, footer, earlier work, "How to
+  read") are 44 px tall.
+- Feedback (ui-craft pass, 2026-12-08): buttons scale to 0.97 while pressed (not the preview
+  screens); the visit tabs' underline and the skills filter's fill slide between options
+  (`src/features/motion/indicator.ts`, transform only); the lightbox fades in and settles
+  from 97 %, popovers settle from 97 % toward their trigger; closing is instant. All of it is
+  off with reduced motion. Floating things use `--shadow-float` (three layered shadows).
 - Instant moves (reduced motion, direct loads) finish when they start, not on the next frame.
 - Software WebGL (SwiftShader, llvmpipe, Microsoft Basic Render; `src/features/gpu.ts`):
   the explorer behaves as with reduced motion (frames on demand, instant flights, no drift;

@@ -10,8 +10,15 @@
   --void-2: #0a0b12;
   --ink: #e9eaf0;
   --dim: #9297a8;
-  --faint: #2f3342;
-  --rule: #161923;
+  /* Edges are translucent starlight, not solid greys: over the void they match #2F3342 and
+     #161923, and over the star's glow or a lit planet they take on what is behind them. */
+  --faint: rgb(200 208 235 / 0.22);
+  --rule: rgb(200 208 235 / 0.1);
+  /* Floating surfaces (visit panel, popovers): one step lighter than the page. */
+  --surface: #10121b;
+  /* Layered depth for things floating over the scene: contact, mid and ambient shadow. */
+  --shadow-float:
+    0 1px 2px rgb(0 0 0 / 0.45), 0 8px 24px rgb(0 0 0 / 0.35), 0 24px 64px rgb(0 0 0 / 0.4);
   --sol: #ffc27a;
   --sol-ink: #1b1307;
   --cold: #b6bee6;

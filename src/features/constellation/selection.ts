@@ -5,6 +5,7 @@
 // All / Projects / Experience filters the stars. Links to `#skill-…` select that star.
 
 import { skillAnchor } from '../../lib/format';
+import { placeIndicator } from '../motion/indicator';
 
 export interface ConstellationData {
   skills: Record<
@@ -82,6 +83,12 @@ export function enhanceConstellation(section: HTMLElement): { dispose(): void } 
   let filter: Filter = 'all';
   let current: string | null = null;
   const filterButtons = [...controls.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const segment = filterButtons[0]?.parentElement;
+  const placeFilter = () => {
+    const on = filterButtons.find((b) => b.getAttribute('aria-pressed') === 'true');
+    if (segment && on) placeIndicator(segment, on);
+  };
+  placeFilter();
 
   const visible = (name: string) => {
     const skill = data.skills[name]!;
@@ -209,6 +216,7 @@ export function enhanceConstellation(section: HTMLElement): { dispose(): void } 
     for (const other of filterButtons) {
       other.setAttribute('aria-pressed', String(other === button));
     }
+    placeFilter();
     applyFilter();
   };
 
@@ -222,6 +230,7 @@ export function enhanceConstellation(section: HTMLElement): { dispose(): void } 
       for (const other of filterButtons) {
         other.setAttribute('aria-pressed', String(other.dataset.filter === 'all'));
       }
+      placeFilter();
       applyFilter();
     }
     select(name);

@@ -366,6 +366,7 @@ const description =
   }
 
   .seg {
+    position: relative;
     display: inline-flex;
     overflow: hidden;
     border: 1px solid var(--faint);
@@ -373,6 +374,8 @@ const description =
   }
 
   .seg button {
+    position: relative;
+    z-index: 1;
     min-height: 40px;
     padding: 8px 14px;
     border: 0;
@@ -389,6 +392,25 @@ const description =
   .seg button[aria-pressed='true'] {
     background: color-mix(in srgb, var(--sol) 16%, transparent);
     color: var(--ink);
+  }
+
+  /* The fill slides between segments once the script places it (motion/indicator.ts). */
+  .seg[data-indicator] button[aria-pressed='true'] {
+    background: none;
+  }
+
+  .seg[data-indicator]::after {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 1px;
+    background: color-mix(in srgb, var(--sol) 16%, transparent);
+    transform-origin: left;
+    transform: translateX(var(--ind-x, 0)) scaleX(var(--ind-w, 0));
+  }
+
+  .seg[data-indicator='ready']::after {
+    transition: transform var(--dur-base) var(--ease-out);
   }
 
   /* Selection states (selection.ts). */

@@ -145,7 +145,7 @@ const key = [
     position: relative;
     display: grid;
     align-items: center;
-    height: clamp(660px, 92vh, 900px);
+    height: clamp(660px, 92vh, 1100px);
     border-bottom: 1px solid var(--rule);
     /* The closed visit panel waits just off the right edge; keep it from widening the page. */
     overflow-x: clip;
@@ -155,7 +155,7 @@ const key = [
      (CLS 0.27 measured on a throttled phone). */
   .hero.visiting {
     height: auto;
-    min-height: clamp(660px, 92vh, 900px);
+    min-height: clamp(660px, 92vh, 1100px);
     padding-block: 104px var(--sp-7);
     align-items: start;
   }
@@ -323,7 +323,15 @@ const key = [
   .ctas {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 10px;
+  }
+
+  /* The landing's one main action: a clear step larger than the list link beside it. */
+  .tour-btn {
+    min-height: 52px;
+    padding-inline: 1.35rem;
+    font-size: var(--s-lede);
   }
 
   @media (max-width: 760px) {

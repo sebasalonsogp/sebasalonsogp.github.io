@@ -143,9 +143,10 @@
   grid-auto-rows: max-content;
   gap: 14px;
   padding: 22px 24px 18px;
-  background: color-mix(in srgb, var(--void-2) 88%, transparent);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
   backdrop-filter: blur(8px);
   border: 1px solid var(--rule);
+  box-shadow: var(--shadow-float);
   border-radius: var(--radius-2);
   opacity: 0;
   visibility: hidden;
@@ -234,9 +235,27 @@
 }
 
 .explorer-visit .v-tabs {
+  position: relative;
   display: flex;
   gap: 20px;
   border-bottom: 1px solid var(--rule);
+}
+
+/* One underline that slides between tabs (src/features/motion/indicator.ts). */
+.explorer-visit .v-tabs[data-indicator]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 1px;
+  height: 2px;
+  background: var(--sol);
+  transform-origin: left;
+  transform: translateX(var(--ind-x, 0)) scaleX(var(--ind-w, 0));
+}
+
+.explorer-visit .v-tabs[data-indicator='ready']::after {
+  transition: transform var(--dur-base) var(--ease-out);
 }
 
 .explorer-visit .v-tabs button {
@@ -253,6 +272,10 @@
 .explorer-visit .v-tabs button[aria-selected='true'] {
   color: var(--ink);
   border-bottom-color: var(--sol);
+}
+
+.explorer-visit .v-tabs[data-indicator] button[aria-selected='true'] {
+  border-bottom-color: transparent;
 }
 
 .explorer-visit .v-body {
@@ -292,6 +315,15 @@
 
 .explorer-visit .stk:hover {
   color: var(--ink);
+}
+
+/* Touch: a 44 px tall target without changing how the link looks. */
+@media (pointer: coarse) {
+  .explorer-visit .stk {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 /* Touch screens have no Escape key: hide its hints (the back button stays). */
@@ -383,7 +415,7 @@
 .landing .ld-screen {
   aspect-ratio: 16 / 10;
   border-radius: var(--radius-3);
-  box-shadow: 0 24px 70px rgb(0 0 0 / 0.6);
+  box-shadow: var(--shadow-float);
 }
 
 .landing .ld-screen:hover {
@@ -431,7 +463,13 @@
   opacity: 1;
 }
 
+/* Hangs below the screen, outside the box, so the screen's bottom edge is the landing's
+   bottom edge: the visit panel anchors to the same line. */
 .landing figcaption {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -479,6 +517,19 @@
   .explorer-visit .v-media {
     display: none;
   }
+
+  /* With a preview the panel sits on the preview's bottom line and grows upward, so the two
+     read as one composition (centred, its edges matched neither of the preview's). */
+  .hero.has-landing .explorer-visit {
+    top: auto;
+    bottom: 56px;
+    max-height: calc(100% - 56px - 96px);
+    transform: translateX(18px);
+  }
+
+  .hero.has-landing .explorer-visit.is-open {
+    transform: none;
+  }
 }
 
 @media (max-width: 760px) {
@@ -516,6 +567,28 @@
 
 .lb::backdrop {
   background: rgb(0 0 0 / 0.6);
+}
+
+/* Opening fades the dialog in and settles the preview from 97 %; closing is instant, so it
+   never waits on an animation. */
+.lb[open] {
+  animation: lb-fade var(--dur-base) var(--ease-out);
+}
+
+.lb[open] .lb-stage {
+  animation: lb-settle var(--dur-base) var(--ease-out);
+}
+
+@keyframes lb-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes lb-settle {
+  from {
+    scale: 0.97;
+  }
 }
 
 .lb .lb-btn {

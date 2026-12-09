@@ -234,7 +234,7 @@ const projectPath = (id: string) => withBase(`projects/${id}/`);
     border: 1px solid var(--faint);
     border-radius: var(--radius-3);
     background: var(--void-2);
-    box-shadow: 0 24px 70px rgb(0 0 0 / 0.6);
+    box-shadow: var(--shadow-float);
   }
 
   .screen :global(img),
@@ -296,6 +296,15 @@ const projectPath = (id: string) => withBase(`projects/${id}/`);
 
   .stk:hover {
     color: var(--ink);
+  }
+
+  /* Touch: a 44 px tall target without changing how the link looks. */
+  @media (pointer: coarse) {
+    .stk {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
   }
 
   .v-nav {

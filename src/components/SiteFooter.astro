@@ -52,6 +52,15 @@ const year = new Date().getFullYear();
     color: var(--ink);
   }
 
+  /* Touch: a 44 px tall target without changing how the link looks. */
+  @media (pointer: coarse) {
+    .foot-links :global(a) {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+
   .foot-note {
     flex-basis: 100%;
   }

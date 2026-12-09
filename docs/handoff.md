@@ -571,6 +571,18 @@ scrolls up and opens the visit` timed out in Chromium and passed on retry (watch
   in front, which reads as depth); left as is. 10c (hint full stop) did not exist.
 - verify clean; 190 passed, 2 skipped. Checked in Chrome at 1440, 2000 and 390 px.
 
+## ui-craft pass (2026-12-08, branch `feat/ui-craft`)
+
+- Sebastian: the visit preview sat lower than the panel. Measured: the panel was centred and
+  the preview hung from the hero's bottom, so no edge matched (267 px apart at the top at
+  1846×1124). Now, with a preview, the panel sits on the screen's bottom line and grows up;
+  the caption hangs below. Test `the panel and the preview share one bottom edge` (fails
+  on the old CSS by 8 px). Hero cap 900 → 1100 px, so tall windows have no dead band.
+- Motion: press scale, sliding tab underline and filter fill, lightbox and popover
+  entrances (all reduced-motion safe). Edges: `--faint` / `--rule` translucent, new
+  `--surface` and `--shadow-float`. Touch: 44 px small links. Tour button a step larger.
+- verify clean; 191 passed, 2 skipped. Checked in Chrome at 1280–2560 px.
+
 ## Next task
 
 Phase 8 checkpoint (release candidate): Sebastian works through `docs/release-candidate.md`.
