@@ -104,7 +104,7 @@ test.describe('visits', () => {
     await expect(panel(page)).not.toHaveClass(/is-open/);
 
     await label.click();
-    await page.getByRole('button', { name: /Back to system/ }).click();
+    await page.getByRole('button', { name: /Back to the system/ }).click();
     await expect(hero(page)).toHaveAttribute('data-mode', 'explore');
     await expect(label).toBeFocused();
   });

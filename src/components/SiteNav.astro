@@ -13,7 +13,8 @@ const links = [
 
 <header class="site-header gut">
   <nav class="nav wrap" aria-label="Site">
-    <a class="mark" href="#hero">
+    {/* Home from anywhere; during a visit the explorer turns this into its way back. */}
+    <a class="mark" href={withBase('#hero')} data-home>
       {site.name}
     </a>
     <ul>
@@ -30,6 +31,12 @@ const links = [
     </ul>
   </nav>
 </header>
+
+<script>
+  import { glideSectionLinks } from '../features/motion/glide';
+
+  glideSectionLinks();
+</script>
 
 <style>
   .site-header {

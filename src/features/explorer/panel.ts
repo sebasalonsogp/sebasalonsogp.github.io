@@ -57,10 +57,11 @@ export function createVisitPanel(hero: HTMLElement, handlers: PanelHandlers): Vi
 
   const top = el('div', 'v-top');
   const meta = el('p', 'v-meta eyebrow');
-  const back = el('button', 'v-back', '← Back to system ');
+  // The way out comes first and looks like a button: a visit should never feel like a trap.
+  const back = el('button', 'v-back v-exit', '← Back to the system ');
   back.type = 'button';
   back.append(el('kbd', undefined, 'Esc'));
-  top.append(meta, back);
+  top.append(back, meta);
 
   const tourBar = el('div', 'tourbar');
   tourBar.hidden = true;

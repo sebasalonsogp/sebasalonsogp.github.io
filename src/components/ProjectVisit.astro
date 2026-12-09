@@ -37,13 +37,13 @@ const projectPath = (id: string) => withBase(`projects/${id}/`);
 
 <article class:list={['visit', { 'no-media': media.length === 0 }]} data-project={project.id}>
   <div class="v-top">
+    <a class="v-back v-exit" href={withBase('')}>
+      ← Back to the system
+    </a>
     <p class="v-meta eyebrow">
       <i class="dot" style={`background:${domain.color}`} aria-hidden="true"></i>
       {domain.label} · <time datetime={github.lastCommit}>{formatMonth(github.lastCommit)}</time>
     </p>
-    <a class="v-back" href={withBase('')}>
-      ← Back to system
-    </a>
   </div>
 
   <div class="v-head">
@@ -191,6 +191,21 @@ const projectPath = (id: string) => withBase(`projects/${id}/`);
 
   .v-back:hover {
     color: var(--ink);
+  }
+
+  .v-exit {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 12px;
+    border: 1px solid var(--faint);
+    border-radius: var(--radius-1);
+    color: var(--ink);
+    transition: border-color var(--dur-fast);
+  }
+
+  .v-exit:hover {
+    border-color: var(--dim);
   }
 
   .v-head {

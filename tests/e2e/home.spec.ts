@@ -121,6 +121,28 @@ test.describe('home page', () => {
   });
 });
 
+test.describe('section links', () => {
+  test('"See the list instead" glides to the projects and moves focus there', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('link', { name: 'See the list instead' }).click();
+    // Part of the way after a moment (a glide, not a jump), then arrived.
+    const target = await page.locator('#projects').evaluate((el) => (el as HTMLElement).offsetTop);
+    const early = await page.evaluate(() => scrollY);
+    expect(early).toBeLessThan(target - 40);
+    await expect(page.locator('#projects')).toBeFocused();
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(target - 80);
+    expect(new URL(page.url()).hash).toBe('#projects');
+  });
+
+  test('with reduced motion the same link jumps at once', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await page.getByRole('link', { name: 'See the list instead' }).click();
+    const target = await page.locator('#projects').evaluate((el) => (el as HTMLElement).offsetTop);
+    expect(await page.evaluate(() => scrollY)).toBeGreaterThan(target - 80);
+  });
+});
+
 test.describe('home page without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 

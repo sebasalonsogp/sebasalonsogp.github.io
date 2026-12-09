@@ -33,7 +33,7 @@ test.describe('project routes', () => {
       await expect(page).toHaveTitle(new RegExp(`^${title} — `));
       await expect(page.locator('#hero')).toHaveAttribute('data-initial-project', id);
       await expect(page.locator('#projects a[aria-current="page"]')).toHaveText(title);
-      await expect(page.getByRole('link', { name: '← Back to system' })).toHaveAttribute(
+      await expect(page.getByRole('link', { name: '← Back to the system' })).toHaveAttribute(
         'href',
         '/',
       );

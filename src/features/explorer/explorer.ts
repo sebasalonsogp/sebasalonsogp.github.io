@@ -548,6 +548,17 @@ export function mountExplorer(hero: HTMLElement): ExplorerController | null {
   };
   document.addEventListener('click', onVisitLink);
 
+  // The site name in the header leads home; from a visit that means flying back in place.
+  const onHomeLink = (event: MouseEvent) => {
+    const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[data-home]');
+    if (!link || !isPlainClick(event)) return;
+    if (mode !== 'visit' && mode !== 'flying') return;
+    event.preventDefault();
+    back();
+    hero.scrollIntoView({ block: 'start' });
+  };
+  document.addEventListener('click', onHomeLink);
+
   // Pointer interaction: drag to turn, hover to highlight, click a planet to visit it.
   const local = (event: PointerEvent) => {
     const box = canvas.getBoundingClientRect();
@@ -713,6 +724,7 @@ export function mountExplorer(hero: HTMLElement): ExplorerController | null {
       window.removeEventListener('popstate', onPopState);
       hero.removeEventListener('click', onLabelClick);
       document.removeEventListener('click', onVisitLink);
+      document.removeEventListener('click', onHomeLink);
       canvas.removeEventListener('pointerdown', onDown);
       canvas.removeEventListener('pointermove', onMove);
       canvas.removeEventListener('pointerup', onUp);

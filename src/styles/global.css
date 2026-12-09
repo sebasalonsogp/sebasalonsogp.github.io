@@ -68,7 +68,8 @@ body > footer {
   z-index: 1;
 }
 
-main:focus {
+main:focus,
+section[tabindex='-1']:focus {
   outline: none;
 }
 
