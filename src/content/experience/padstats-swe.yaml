@@ -18,6 +18,11 @@ bullets:
   - Built an async ETL system that ingests crime data from 25 U.S. cities across ArcGIS, Socrata, CKAN, CSV, Excel and scraped sources, with validation, idempotent upserts and deduplication.
   - Built an embedding-based classifier that maps noisy crime descriptions to FBI NIBRS codes, using Sentence Transformers, FAISS nearest-neighbor voting and confidence thresholds that send uncertain cases to human review.
   - Standardized Docker, CI/CD and monitoring across APIs, ETL jobs and GPU workloads on Cloud Run and GKE.
+figures:
+  - { value: 11+, label: customer-facing APIs }
+  - { value: 15K+, label: labeled images for the vision model }
+  - { value: 10–12×, label: batch inference throughput }
+  - { value: '25', label: U.S. cities of crime data }
 skills:
   - Python
   - FastAPI

@@ -188,6 +188,7 @@ test.describe('constellation selection', () => {
     await popover.locator('summary').click();
     await expect(popover.locator('dt')).toHaveText([
       'Stars',
+      'Color',
       'Lines',
       'Filled',
       'Hollow',

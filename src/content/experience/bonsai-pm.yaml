@@ -11,4 +11,7 @@ note: Marketing division in fall 2024, astrophysics division in spring 2025.
 bullets:
   - Led a team of analysts processing 650,000+ social-media posts with OpenAI-assisted sentiment analysis and time-series visualizations of the 2024 U.S. presidential election.
   - Led modernization of a MariaDB-backed astrophysical catalog of more than 7 million records, improving query performance and data access.
+figures:
+  - { value: '650,000+', label: social-media posts analyzed }
+  - { value: 7 million, label: astrophysical catalog records }
 skills: [OpenAI API, NLP, MariaDB, Team leadership]

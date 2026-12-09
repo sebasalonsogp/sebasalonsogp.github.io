@@ -16,6 +16,7 @@ const { core, groups, total } = buildSkillIndex(projects, roles);
 // The overview beside the constellation states the counts; the header carries its key.
 const key = [
   { term: 'Stars', detail: 'Skills. Bigger stars are used in more places.' },
+  { term: 'Color', detail: 'Star temperature: blue-white is used most, amber used once' },
   { term: 'Lines', detail: 'Trace each group of related skills' },
   { term: 'Filled', detail: 'Used in projects' },
   { term: 'Hollow', detail: 'Used in roles' },
@@ -53,7 +54,7 @@ const lists = [...(core ? [{ name: 'Core', skills: [core] }] : []), ...groups];
           {group.skills.map((skill) => (
             <li id={skillAnchor(skill.name)} class:list={{ frequent: skill.count >= FREQUENT }}>
               <span class="name">{skill.name}</span>
-              <span class="mono" aria-hidden="true">
+              <span class:list={['mono', { once: skill.count === 1 }]} aria-hidden="true">
                 {skill.count}
               </span>
               <span class="sr-only">, used in {uses(skill)}</span>
@@ -65,36 +66,86 @@ const lists = [...(core ? [{ name: 'Core', skills: [core] }] : []), ...groups];
   </div>
 </Section>
 
+<script>
+  // Pointing at a name in the list lights its star in the constellation above.
+  const chart = document.querySelector('#skills [data-constellation]');
+  for (const item of document.querySelectorAll<HTMLElement>('#skills .group li')) {
+    const name = item.querySelector('.name')?.textContent?.trim();
+    const star = chart?.querySelector(`[data-skill="${CSS.escape(name ?? '')}"]`);
+    if (!star) continue;
+    item.addEventListener('pointerenter', () => star.classList.add('is-hinted'));
+    item.addEventListener('pointerleave', () => star.classList.remove('is-hinted'));
+  }
+</script>
+
 <style>
+  /* One row per group: the skills inline, most used first and brightest. About a third of
+     the height of the old columns, and still the text version of the constellation. */
   .groups {
+    border-top: 1px solid var(--rule);
+  }
+
+  .group {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
-    gap: var(--sp-6) var(--sp-7);
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: var(--sp-2) var(--sp-5);
+    align-items: baseline;
+    padding-block: 14px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .group h3 {
+    margin: 0;
   }
 
   ul {
-    display: grid;
-    gap: 2px;
-    margin: var(--sp-3) 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
 
   li {
-    display: flex;
-    justify-content: space-between;
+    display: inline-flex;
     align-items: baseline;
-    gap: var(--sp-4);
-    padding: 6px 0;
-    border-bottom: 1px solid var(--rule);
+    gap: 5px;
+    padding-block: 2px;
     scroll-margin-top: var(--scroll-offset);
+  }
+
+  /* After each name, so a wrapped line starts flush with the first. */
+  li:not(:last-child)::after {
+    content: '·' / '';
+    margin-inline: 10px;
+    color: var(--faint);
+  }
+
+  .name {
+    color: color-mix(in srgb, var(--ink) 78%, var(--dim));
+    transition: color var(--dur-fast);
+  }
+
+  .frequent .name {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  li:hover .name {
+    color: var(--ink);
   }
 
   li:target .name {
     color: var(--sol);
   }
 
-  .frequent .name {
-    font-weight: 600;
+  .mono.once {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .group {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 </style>

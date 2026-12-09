@@ -87,6 +87,25 @@ test.describe('skills constellation', () => {
     }
   });
 
+  test('star colour follows use: the most used burns bluer than one used once', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    const skills = await listedSkills(page);
+    const most = [...skills].sort((a, b) => b.count - a.count)[0]!;
+    const once = skills.find((s) => s.count === 1)!;
+    const rgb = (name: string) =>
+      page.locator(`#skills .star[data-skill="${name}"]`).evaluate((el) =>
+        getComputedStyle(el)
+          .getPropertyValue('--temp')
+          .match(/[\d.]+/g)!
+          .map(Number),
+      );
+    const [hot, cool] = [await rgb(most.name), await rgb(once.name)];
+    // Blue minus red: high for a hot blue-white star, low for a cool amber one.
+    expect(hot[2]! - hot[0]!).toBeGreaterThan(cool[2]! - cool[0]! + 60);
+  });
+
   test('each group is traced by a shortest tree, at most 30 lines', async ({ page }) => {
     await page.goto('/');
     const skills = await listedSkills(page);

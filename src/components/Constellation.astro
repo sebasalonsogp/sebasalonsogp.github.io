@@ -5,6 +5,7 @@
 // the skills used with them and list where (src/features/constellation/selection.ts).
 import { domains } from '../data/taxonomy';
 import { layoutConstellation } from '../features/constellation/layout';
+import { kelvinToRgb } from '../features/sky/stars';
 import type { ConstellationData } from '../features/constellation/selection';
 import { withBase } from '../lib/format';
 import type { SkillGroupUse, SkillUse } from '../lib/skills';
@@ -20,6 +21,11 @@ interface Props {
 const { core, groups, total, projectCount, roleCount } = Astro.props;
 const c = layoutConstellation(core, groups);
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
+// Star temperature follows use, as real stars do in the sky behind: used once burns amber
+// (~3,000 K), the most used blue-white (~12,000 K). Labels stay white for reading.
+const maxCount = Math.max(2, ...c.stars.map((s) => s.count));
+const temperature = (count: number) =>
+  `rgb(${kelvinToRgb(3000 + (Math.log(count) / Math.log(maxCount)) * 9000).join(' ')})`;
 const allSkills = [...(core ? [core] : []), ...groups.flatMap((g) => g.skills)];
 // What the panel lists for each skill, and the skills used alongside it.
 const data: ConstellationData = {
@@ -84,8 +90,10 @@ const description =
         data-constellation
       >
         <g class="links">
-          {c.lines.map((l) => (
+          {c.lines.map((l, i) => (
             <line
+              pathLength="1"
+              style={`--l: ${i}`}
               x1={l.x1.toFixed(1)}
               y1={l.y1.toFixed(1)}
               x2={l.x2.toFixed(1)}
@@ -98,9 +106,10 @@ const description =
             {g.name}
           </text>
         ))}
-        {c.stars.map((star) => (
+        {c.stars.map((star, i) => (
           <g
             class:list={['star', { major: star.major }]}
+            style={`--temp: ${temperature(star.count)}; --tw: ${((i * 0.73) % 5.5).toFixed(2)}s`}
             data-skill={star.name}
             aria-label={`${star.name}: ${plural(star.projects, 'project')}, ${plural(star.roles, 'role')}`}
           >
@@ -164,6 +173,21 @@ const description =
 
   const section = document.querySelector<HTMLElement>('#skills');
   if (section) enhanceConstellation(section);
+
+  // Lines draw in the first time the chart comes into view; stars twinkle only while it is
+  // on screen. Nothing moves with reduced motion (the CSS keeps everything still).
+  const chart = section?.querySelector<SVGSVGElement>('[data-constellation]');
+  if (chart) {
+    chart.dataset.draw = '';
+    new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) {
+        chart.dataset.awake = '';
+        requestAnimationFrame(() => (chart.dataset.draw = 'done'));
+      } else {
+        delete chart.dataset.awake;
+      }
+    }).observe(chart);
+  }
 </script>
 
 <style>
@@ -210,6 +234,19 @@ const description =
     stroke-width: 1;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .cn[data-draw] .links line {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+
+    .cn[data-draw='done'] .links line {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1.2s var(--ease-out);
+      transition-delay: calc(var(--l) * 35ms);
+    }
+  }
+
   text {
     paint-order: stroke;
     stroke: var(--void);
@@ -236,12 +273,12 @@ const description =
   }
 
   .core {
-    fill: var(--ink);
+    fill: var(--temp, var(--ink));
   }
 
   .core.hollow {
     fill: var(--void);
-    stroke: var(--ink);
+    stroke: var(--temp, var(--ink));
     stroke-width: 1.5;
   }
 
@@ -420,10 +457,30 @@ const description =
     pointer-events: all;
   }
 
+  /* Every star glows in its own colour and breathes gently while on screen. */
   .halo {
-    fill: var(--sol);
-    opacity: 0;
-    transition: opacity var(--dur-fast);
+    fill: var(--temp, var(--ink));
+    opacity: 0.3;
+    filter: blur(3px);
+    transform-box: fill-box;
+    transform-origin: center;
+    transition:
+      opacity var(--dur-fast),
+      transform var(--dur-base) var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cn[data-awake] .star:not(.is-selected, .is-hinted, :hover) .halo {
+      animation: c-twinkle 5.5s ease-in-out infinite;
+      animation-delay: calc(var(--tw) * -1);
+    }
+  }
+
+  @keyframes c-twinkle {
+    50% {
+      opacity: 0.12;
+      transform: scale(0.85);
+    }
   }
 
   .cn[role='group'] .star {
@@ -440,21 +497,15 @@ const description =
     stroke-dasharray: 3 3;
   }
 
-  .cn[role='group'] .star:hover .halo {
-    opacity: 0.12;
+  .cn[role='group'] .star:hover .halo,
+  .star.is-hinted .halo {
+    opacity: 0.55;
   }
 
+  /* Selected: the star flares in its own colour; the label turns amber. */
   .star.is-selected .halo {
-    opacity: 0.22;
-  }
-
-  .star.is-selected .core {
-    fill: var(--sol);
-  }
-
-  .star.is-selected .core.hollow {
-    fill: var(--void);
-    stroke: var(--sol);
+    opacity: 0.8;
+    transform: scale(1.6);
   }
 
   .star.is-selected text {

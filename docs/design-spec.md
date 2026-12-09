@@ -91,8 +91,10 @@ All tokens live in `src/styles/tokens.css`; values taken from the concept.
   underneath. Amber marks one primary action per screen (hero tour, Copy email, Land), the
   star, live demos and selection; "Play the timeline" is an outlined button.
 - Section order: Hero (system) → Projects → Experience → Skills → Contact → Footer.
-- Nav: name (left); Projects, Experience, Skills, Contact, **Resume** (outlined) right.
-  Phones hide the section links and keep the name and "Resume".
+- Nav: name (left; it leads home from any page, and during a visit flies back to the
+  system); Projects, Experience, Skills, Contact, **Resume** (outlined) right. Phones hide the
+  section links and keep the name and "Resume". Links to a section of the page glide there
+  (`src/features/motion/glide.ts`) and move focus; instant with reduced motion.
 
 ## Sky
 
@@ -171,7 +173,8 @@ All tokens live in `src/styles/tokens.css`; values taken from the concept.
 - Panel (desktop: its right edge on the content column's, mirroring the preview's left edge, so
   the two stay ~80 px apart on wide screens; with a preview it sits on the preview's bottom
   line, 56 px above the hero's edge, and grows upward, the caption hanging below the screen; phones: a bottom sheet whose rows keep their
-  height and scroll): domain · month, "← Back to system Esc" (no Esc hints on touch screens),
+  height and scroll): "← Back to the system Esc" first, as an outlined button (no Esc hints
+  on touch screens), domain · month,
   title, one-liner, tabs "The short version" / "Engineering log", actions ("Land: open the
   live demo ↗" primary + "Source code ↗", or "Read the source ↗"), stack names (plain mono
   links, no chips),
@@ -242,8 +245,12 @@ one-liner.
 - College band (`--cold` at 5.5%) to May 2025, two-line caption, selectable for degree
   details. Graduation dashed line. "NOW" line, dotted connector, light cone opening right,
   "Open to backend and ML-platform roles".
-- Details below: lane, title, org · place, dates · duration, note, bullets, skill tags
-  (link to constellation), optional link.
+- Details below: lane, title, org · place, dates · duration; then, when the role has them,
+  a strip of up to four key figures (its `figures`, each value taken from its own bullets;
+  the schema rejects any other); note; the bullets as a mission log (an orbit line with a
+  star at each achievement, the figures marked amber mono; the line draws and the stars light
+  in turn whenever the entry is shown, still with reduced motion); skill names as plain mono
+  links to the constellation; optional link.
 - Playback: "Play the timeline" → cursor eases between role starts (900–2,600 ms), roles
   draw and fade in as reached, riding dots on active roles, 4.6 s dwell, reveal now/cone,
   "Play again". Stop on click, Stop button or Esc.
@@ -298,6 +305,11 @@ one-liner.
   Leadership; Python as the central bright star.
 - Star size `2.6 + 2.3·√count`; filled = projects, hollow = roles, cold ring = both;
   skills used 3+ times are bold.
+- Star colour is temperature by use, like the sky's stars: used once ≈ 3,000 K (amber), the
+  most used ≈ 12,000 K (blue-white), on a log scale (`kelvinToRgb`); labels stay white. Each
+  star has a soft blurred halo in its colour that breathes while the chart is on screen; the
+  group lines draw in the first time it scrolls into view; a selected star flares (halo ×1.6)
+  and its label turns amber. Key: "Color". Nothing moves with reduced motion.
 - Resting state: ≤ 30 group lines (shortest tree per group), all labels readable, overview
   panel ("35 skills", groups and sources; no "Most used" list since 2026-12-08: the
   grouped list below already has every skill and count).
@@ -343,8 +355,9 @@ The timeline and constellation enhance these lists, which are always in the HTML
   duration, note, bullets, skill chips linking to `#skill-<name>`, and the optional link;
   then the education entry (school, place · honors · GPA, degrees, minor, coursework).
   With JavaScript the timeline shows one entry at a time as its details (5.2).
-- Skills: Python under "Core", then each group's skills, most used first, with the use
-  count (screen readers hear "used in N projects and M roles"); 3+ uses are bold. The
+- Skills: one row per group ("Core" with Python first), the skills inline and dot-separated,
+  most used first; counts shown from 2 up (screen readers hear "used in N projects and M
+  roles"); 3+ uses in white at weight 500. Pointing at a name lights its star. The
   counts ("35 skills", "6 groups · from 5 projects and 7 roles") are in the constellation's
   static overview; the header carries its key (6.2).
 - Hero: "Take the 60-second tour" (primary) shows only once the explorer mounts and only

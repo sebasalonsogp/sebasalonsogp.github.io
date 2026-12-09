@@ -74,13 +74,26 @@ const experience = defineCollection({
       sublabel: text,
       note: text.optional(),
       bullets: z.array(text).min(1),
+      // Key figures shown above the bullets; each value must appear in a bullet (× matches x),
+      // so the strip repeats the role's own words and never adds a claim.
+      figures: z
+        .array(z.strictObject({ value: text, label: text }))
+        .max(4)
+        .default([]),
       skills: z.array(skill),
       link: z.strictObject({ label: text, url: httpUrl }).optional(),
     })
     .refine((role) => role.end === undefined || role.end >= role.start, {
       error: 'end must not be before start',
       path: ['end'],
-    }),
+    })
+    .refine(
+      (role) =>
+        role.figures.every(({ value }) =>
+          role.bullets.some((bullet) => bullet.includes(value.replace(/×/g, 'x'))),
+        ),
+      { error: 'each figure value must appear in a bullet', path: ['figures'] },
+    ),
 });
 
 const education = defineCollection({

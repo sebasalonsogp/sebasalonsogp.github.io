@@ -583,6 +583,21 @@ scrolls up and opens the visit` timed out in Chromium and passed on retry (watch
   `--surface` and `--shadow-float`. Touch: 44 px small links. Tour button a step larger.
 - verify clean; 191 passed, 2 skipped. Checked in Chrome at 1280–2560 px.
 
+## UX round 3 (2026-12-09, branch `feat/ux-round-3`)
+
+- Sebastian's five points; he chose the recommended option for 3–5:
+  1. Way back: an outlined "← Back to the system" button first in the visit panel; the
+     header name leads home (`/#hero`) and, during a visit, flies back in place.
+  2. "See the list instead" (and every section link) glides and moves focus
+     (`motion/glide.ts`). Global `scroll-behavior: smooth` was tried and dropped: it made
+     scripted scrolls glide too and Playwright's clicks missed moving targets (4 failures).
+  3. Role details: a figure strip (new `figures` field, values must appear in the bullets;
+     PadStats and Bonsai PM have them) and the bullets as a mission log.
+  4. Constellation: star colour = temperature by use (`kelvinToRgb`), blurred halos that
+     breathe on screen, lines draw in, a selected star flares. Key gains "Color".
+  5. Skill list: compact rows per group (780 → 441 px); hovering a name lights its star.
+- Tests: glide (all browsers), star colour, key terms. verify clean; 198 passed, 2 skipped.
+
 ## Next task
 
 Phase 8 checkpoint (release candidate): Sebastian works through `docs/release-candidate.md`.
