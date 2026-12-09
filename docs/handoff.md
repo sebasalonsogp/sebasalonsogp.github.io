@@ -609,6 +609,18 @@ scrolls up and opens the visit` timed out in Chromium and passed on retry (watch
   every h3 at `--s-h3` (`--s-h4` removed); tour button at the standard 44 px; black-hole
   caption dropped. New test: every row has a preview. verify clean; 201 passed, 2 skipped.
 
+## Buttons and flow (2026-12-09, branch `feat/buttons-flow`)
+
+- Buttons to both skills' rules: every control 44 px (nav Resume was ~32, the visit's way back
+  36, filter and lightbox 40); `.btn-ghost` is now a link look; em padding; 1 px hover lift
+  (fine pointers), 150/120/90 ms. Press stays at 0.97 (ui-craft, Sebastian's own rules).
+- Skill names under the constellation are buttons (script-made, Astro's scoping attribute
+  copied) that select their star. "← Earlier role / Later role →" under the timeline.
+- The explorer canvas and labels fade in and settle from 97 % once on mount (no fill mode,
+  so the labels' own hide transition keeps working). Lighthouse after: home LCP 1.14 s
+  (was 1.16), score 99; Eigenflow 2.04 s.
+- Tests: skill name selects its star; role steps in time order. 203 passed, 2 skipped.
+
 ## Next task
 
 Phase 8 checkpoint (release candidate): Sebastian works through `docs/release-candidate.md`.

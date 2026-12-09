@@ -117,14 +117,18 @@ section[tabindex='-1']:focus {
   text-shadow: var(--halo);
 }
 
-/* Buttons */
+/* Buttons: one height (44 px), two looks (filled for the one main action, outlined for the
+   rest) and a link look for anything weaker (.btn-ghost). Padding in em, derived from the
+   label (ui-craft: side = top + (line-height - cap height) / 2). Hover steps the colour and
+   lifts 1 px (fine pointers only); press sinks 1 px below rest and gives to 97 %. */
 
 .btn {
+  --pad-y: 0.6em;
   display: inline-flex;
   align-items: center;
-  gap: var(--sp-2);
+  gap: 0.5em;
   min-height: 44px;
-  padding: 0.6rem 1.05rem;
+  padding: var(--pad-y) calc(var(--pad-y) + 0.4em);
   border: 1px solid var(--faint);
   border-radius: var(--radius-1);
   background: color-mix(in srgb, var(--void) 70%, transparent);
@@ -132,27 +136,40 @@ section[tabindex='-1']:focus {
   font-family: var(--f-body);
   font-size: var(--s-body);
   font-weight: 500;
+  line-height: 1.5;
   text-decoration: none;
   cursor: pointer;
-  transition:
-    border-color var(--dur-fast),
-    background var(--dur-fast),
-    color var(--dur-fast),
-    scale var(--dur-fast) var(--ease-out);
+  transition-property: border-color, background-color, color, translate, scale;
+  transition-duration: 120ms;
+  transition-timing-function: var(--ease-out);
 }
 
 .btn:hover {
   border-color: var(--dim);
+  transition-duration: 150ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(.btn-ghost):hover {
+    translate: 0 -1px;
+  }
 }
 
 /* Press feedback: controls give a little under the pointer or finger. Not the large preview
    screens, where 3 % is a visible jump. */
 :where(.btn, button:not(.ld-screen, .v-media)):active:not(:disabled) {
   scale: 0.97;
+  transition-duration: 90ms;
+}
+
+.btn:not(.btn-ghost):active:not(:disabled) {
+  translate: 0 1px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(.btn, button):active {
+  :where(.btn, button):active,
+  .btn:hover {
+    translate: none;
     scale: none;
   }
 }
@@ -168,16 +185,25 @@ section[tabindex='-1']:focus {
   background: color-mix(in srgb, var(--sol) 86%, var(--ink));
 }
 
+/* The link look: secondary actions beside a primary ("Open in mail app", "Source code"). An
+   underline on a faint hairline that turns ink on hover; the 44 px target stays. */
 .btn-ghost {
+  padding-inline: 0.2em;
   background: transparent;
   border-color: transparent;
   color: var(--dim);
-  padding-inline: 0.4rem;
+  font-weight: 400;
+  text-decoration: underline;
+  text-decoration-color: var(--faint);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition-property: color, text-decoration-color, scale;
 }
 
 .btn-ghost:hover {
   border-color: transparent;
   color: var(--ink);
+  text-decoration-color: currentColor;
 }
 
 .skip-link {

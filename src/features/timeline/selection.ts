@@ -58,6 +58,25 @@ export function enhanceTimeline(
   let current: HTMLElement | null = null;
   let preview = true;
 
+  // Earlier / later role, in the order the roles started (the college band is not a step).
+  const roles = items
+    .filter(({ button }) => button.dataset.role !== undefined)
+    .sort((a, b) => Number(a.button.dataset.t0) - Number(b.button.dataset.t0));
+  const steps = readout.querySelector<HTMLElement>('[data-role-steps]');
+  const stepButtons = [...(steps?.querySelectorAll<HTMLButtonElement>('[data-step]') ?? [])];
+  const stepCount = steps?.querySelector<HTMLElement>('[data-step-count]');
+  const updateSteps = () => {
+    if (!steps) return;
+    const index = roles.findIndex(({ entry }) => entry === current);
+    steps.hidden = index === -1;
+    if (index === -1) return;
+    if (stepCount) stepCount.textContent = `${index + 1} of ${roles.length}`;
+    for (const button of stepButtons) {
+      const to = index + Number(button.dataset.step);
+      button.disabled = to < 0 || to >= roles.length;
+    }
+  };
+
   /** Shows one entry of the readout; `item` is its button, if it has one. */
   const show = (entry: HTMLElement, item: Item | undefined, animate = true) => {
     if (entry === current) return;
@@ -69,6 +88,7 @@ export function enhanceTimeline(
       other.button.setAttribute('aria-pressed', String(selected));
     }
     for (const other of entries) other.hidden = other !== entry;
+    updateSteps();
     if (animate && !reducedMotion.matches) {
       entry.animate(
         [
@@ -122,11 +142,26 @@ export function enhanceTimeline(
     section.scrollIntoView({ block: 'start' });
   };
 
+  const onStep = (event: MouseEvent) => {
+    const index = roles.findIndex(({ entry }) => entry === current);
+    const next = roles[index + Number((event.currentTarget as HTMLElement).dataset.step)];
+    if (!next) return;
+    take(next);
+    // Keep the new entry's start in view when the visitor stepped from further down.
+    if (readout.getBoundingClientRect().top < 0) {
+      readout.scrollIntoView({
+        behavior: reducedMotion.matches ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    }
+  };
+
   svg.addEventListener('click', onClick);
   svg.addEventListener('keydown', onKey);
   svg.addEventListener('pointerover', onOver);
   svg.addEventListener('focusin', onFocus);
   window.addEventListener('hashchange', showHash);
+  for (const button of stepButtons) button.addEventListener('click', onStep);
 
   const first = items.find(({ button }) => button.dataset.entry === svg.dataset.default);
   showItem(first ?? items[0]!, false);
@@ -158,6 +193,7 @@ export function enhanceTimeline(
       svg.removeEventListener('pointerover', onOver);
       svg.removeEventListener('focusin', onFocus);
       window.removeEventListener('hashchange', showHash);
+      for (const button of stepButtons) button.removeEventListener('click', onStep);
     },
   };
 }

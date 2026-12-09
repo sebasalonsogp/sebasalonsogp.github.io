@@ -67,14 +67,33 @@ const lists = [...(core ? [{ name: 'Core', skills: [core] }] : []), ...groups];
 </Section>
 
 <script>
-  // Pointing at a name in the list lights its star in the constellation above.
-  const chart = document.querySelector('#skills [data-constellation]');
+  import { reducedMotion } from '../features/motion/motion';
+
+  // Each name in the list becomes a button for its star in the constellation above: pointing
+  // at it lights the star, clicking or tapping selects it and brings the chart into view.
+  // Without JavaScript the names stay plain text.
+  const chart = document.querySelector<SVGSVGElement>('#skills [data-constellation]');
   for (const item of document.querySelectorAll<HTMLElement>('#skills .group li')) {
-    const name = item.querySelector('.name')?.textContent?.trim();
-    const star = chart?.querySelector(`[data-skill="${CSS.escape(name ?? '')}"]`);
-    if (!star) continue;
+    const label = item.querySelector<HTMLElement>('.name');
+    const name = label?.textContent?.trim() ?? '';
+    const star = chart?.querySelector(`[data-skill="${CSS.escape(name)}"]`);
+    if (!label || !star || !chart) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    // Same attributes (class and Astro's scoping attribute), so the list's styles still apply.
+    for (const { name: attr, value } of label.attributes) button.setAttribute(attr, value);
+    button.textContent = name;
+    button.setAttribute('aria-controls', 'constellation-panel');
+    label.replaceWith(button);
     item.addEventListener('pointerenter', () => star.classList.add('is-hinted'));
     item.addEventListener('pointerleave', () => star.classList.remove('is-hinted'));
+    button.addEventListener('click', () => {
+      star.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      chart.scrollIntoView({
+        behavior: reducedMotion.matches ? 'auto' : 'smooth',
+        block: 'center',
+      });
+    });
   }
 </script>
 
@@ -127,6 +146,15 @@ const lists = [...(core ? [{ name: 'Core', skills: [core] }] : []), ...groups];
   .name {
     color: color-mix(in srgb, var(--ink) 78%, var(--dim));
     transition: color var(--dur-fast);
+  }
+
+  /* The script's buttons look like the text they replace. */
+  button.name {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
   }
 
   .frequent .name {

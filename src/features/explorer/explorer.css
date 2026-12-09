@@ -14,6 +14,22 @@
   cursor: grab;
 }
 
+/* The hero's one entrance: when the explorer mounts (after the text has painted, so the
+   largest paint is unchanged), the system fades in and settles from 97 %, labels with it. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .system,
+  .hero .explorer-labels {
+    animation: system-in 1.1s var(--ease-out);
+  }
+}
+
+@keyframes system-in {
+  from {
+    opacity: 0;
+    scale: 0.97;
+  }
+}
+
 .hero .system.is-over-planet {
   cursor: pointer;
 }
@@ -212,8 +228,8 @@
 .explorer-visit .v-exit {
   display: inline-flex;
   align-items: center;
-  min-height: 36px;
-  padding: 6px 12px;
+  min-height: 44px;
+  padding: 0 1em;
   border: 1px solid var(--faint);
   border-radius: var(--radius-1);
   color: var(--ink);
@@ -609,7 +625,7 @@
 }
 
 .lb .lb-btn {
-  min-height: 40px;
+  min-height: 44px;
   padding: 8px 12px;
   border: 1px solid var(--faint);
   border-radius: var(--radius-1);

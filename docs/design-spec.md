@@ -253,7 +253,9 @@ one-liner.
   the schema rejects any other); note; the bullets as a mission log (an orbit line with a
   star at each achievement, the figures marked amber mono; the line draws and the stars light
   in turn whenever the entry is shown, still with reduced motion); skill names as plain mono
-  links to the constellation; optional link.
+  links to the constellation; optional link. Below the entry, "← Earlier role · n of N · Later
+  role →" steps through the roles in start order and stops at each end (shown with
+  JavaScript, for roles only).
 - Playback: "Play the timeline" → cursor eases between role starts (900–2,600 ms), roles
   draw and fade in as reached, riding dots on active roles, 4.6 s dwell, reveal now/cone,
   "Play again". Stop on click, Stop button or Esc.
@@ -360,7 +362,8 @@ The timeline and constellation enhance these lists, which are always in the HTML
   With JavaScript the timeline shows one entry at a time as its details (5.2).
 - Skills: one row per group ("Core" with Python first), the skills inline and dot-separated,
   most used first; counts shown from 2 up (screen readers hear "used in N projects and M
-  roles"); 3+ uses in white at weight 500. Pointing at a name lights its star. The
+  roles"); 3+ uses in white at weight 500. With JavaScript each name is a button: pointing
+  at it lights its star, clicking or tapping selects the star and brings the chart into view. The
   counts ("35 skills", "6 groups · from 5 projects and 7 roles") are in the constellation's
   static overview; the header carries its key (6.2).
 - Hero: "Take the 60-second tour" (primary) shows only once the explorer mounts and only
@@ -420,6 +423,12 @@ The timeline and constellation enhance these lists, which are always in the HTML
   invisible hit area (planet labels, constellation stars); `a11y.spec.ts` checks it. On touch
   screens (`pointer: coarse`) small text links (stack names, footer, earlier work, "How to
   read") are 44 px tall.
+- Buttons (2026-12-09, per ui-craft and tasteskill): one height, 44 px, for every button and
+  control (nav Resume, the visit's way back, the skills filter, the lightbox included); two
+  looks, filled amber for the one main action and outlined for the rest, and `.btn-ghost` as
+  a link (an underline on a faint hairline, ink on hover). Padding in em. Hover: a colour
+  step and a 1 px lift (fine pointers only), 150 ms in, 120 ms out; press: 1 px below rest
+  at 97 %, 90 ms.
 - Feedback (ui-craft pass, 2026-12-08): buttons scale to 0.97 while pressed (not the preview
   screens); the visit tabs' underline and the skills filter's fill slide between options
   (`src/features/motion/indicator.ts`, transform only); the lightbox fades in and settles
