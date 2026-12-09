@@ -52,26 +52,34 @@ export const site: Site = siteSchema.parse({
   },
   github: { url: 'https://github.com/sebasalonsogp', handle: 'sebasalonsogp' },
   resumePath: 'Sebastian_Gonzales_Portillo_Resume.pdf',
+  // Readable names for hiring managers (the repositories' own names are slugs). Course
+  // documents and small scripts are left out.
   earlierWork: [
-    { name: 'MLResearch', url: 'https://github.com/sebasalonsogp/MLResearch', year: 2024 },
     {
-      name: 'NumericalAnalysis',
+      name: 'Image-model research',
+      url: 'https://github.com/sebasalonsogp/MLResearch',
+      year: 2024,
+    },
+    {
+      name: 'Numerical analysis',
       url: 'https://github.com/sebasalonsogp/NumericalAnalysis',
       year: 2025,
     },
     {
-      name: 'csc431finalpackage',
-      url: 'https://github.com/sebasalonsogp/csc431finalpackage',
-      year: 2025,
+      name: 'Food-delivery app clone',
+      url: 'https://github.com/sebasalonsogp/Faux_UberEats',
+      year: 2024,
     },
-    { name: 'Faux_UberEats', url: 'https://github.com/sebasalonsogp/Faux_UberEats', year: 2024 },
-    { name: 'RealEstateAI', url: 'https://github.com/sebasalonsogp/RealEstateAI', year: 2023 },
     {
-      name: 'dummysearchengine',
+      name: 'Property recommender',
+      url: 'https://github.com/sebasalonsogp/RealEstateAI',
+      year: 2023,
+    },
+    {
+      name: 'Search engine',
       url: 'https://github.com/sebasalonsogp/dummysearchengine',
       year: 2023,
     },
-    { name: 'ZoomAutoBot', url: 'https://github.com/sebasalonsogp/ZoomAutoBot', year: 2023 },
   ],
 });
 

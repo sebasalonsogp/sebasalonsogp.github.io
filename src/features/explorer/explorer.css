@@ -129,7 +129,9 @@
 .hero .explorer-visit {
   position: absolute;
   top: calc(50% + 24px);
-  right: var(--gutter-right);
+  /* The content column's right edge, mirroring the landing preview on its left edge, so the
+     two stay a reading distance apart on wide screens (they drifted 1,000+ px apart). */
+  right: max(var(--gutter-right), calc((100% - var(--content-width)) / 2));
   z-index: 3;
   width: min(29rem, 40%);
   max-height: calc(100% - 104px);
@@ -270,25 +272,33 @@
 .explorer-visit .v-stack {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 0 16px;
   margin: 0;
   padding: 12px 0 0;
   border-top: 1px solid var(--rule);
   list-style: none;
 }
 
+/* Plain mono names, not boxed chips; each still links to its star. */
 .explorer-visit .stk {
   display: inline-block;
-  padding: 3px 8px;
-  border: 1px solid var(--faint);
-  border-radius: var(--radius-1);
+  padding: 4px 0;
+  font-family: var(--f-data);
   font-size: var(--s-cap);
+  color: var(--dim);
   text-decoration: none;
-  transition: border-color var(--dur-fast);
+  transition: color var(--dur-fast);
 }
 
 .explorer-visit .stk:hover {
-  border-color: var(--sol);
+  color: var(--ink);
+}
+
+/* Touch screens have no Escape key: hide its hints (the back button stays). */
+@media (hover: none) and (pointer: coarse) {
+  .explorer-visit kbd {
+    display: none;
+  }
 }
 
 .explorer-visit .v-nav {

@@ -18,7 +18,7 @@ const links = [
     </a>
     <ul>
       {links.map(({ href, label }) => (
-        <li>
+        <li class="section-link">
           <a href={href}>{label}</a>
         </li>
       ))}
@@ -85,8 +85,9 @@ const links = [
     border-color: var(--sol);
   }
 
+  /* Phones keep the name and the resume (what recruiters look for); the section links hide. */
   @media (max-width: 760px) {
-    ul {
+    .section-link {
       display: none;
     }
   }

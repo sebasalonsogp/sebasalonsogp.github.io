@@ -143,16 +143,12 @@ test.describe('skills constellation', () => {
     expect(violations).toEqual([]);
   });
 
-  test('the overview counts the skills and lists the most used', async ({ page }) => {
+  test('the overview counts the skills and lists nothing else', async ({ page }) => {
     await page.goto('/');
     const skills = await listedSkills(page);
     const overview = page.locator('#skills .overview');
     await expect(overview.locator('h3')).toHaveText(`${skills.length} skills`);
-    const top = [...skills]
-      .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-      .slice(0, 6)
-      .map((s) => `${s.name} · ${s.count}`);
-    await expect(overview.locator('li:not(.list-head)')).toHaveText(top);
+    await expect(overview.locator('li')).toHaveCount(0);
   });
 
   test('is drawn without JavaScript', async ({ browser }) => {

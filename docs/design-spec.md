@@ -32,18 +32,18 @@ here, take it from the concept and add it to this file in the same change.
 | `--d-backend` | `#C9A27A` | Domain dot: backend & product               |
 | `--d-ml`      | `#B9A8D8` | Domain dot: machine learning                |
 | `--d-data`    | `#6FA7C4` | Domain dot: data science                    |
-| `--d-math`    | `#C7D6E6` | Domain dot: math & scientific computing     |
+| `--d-math`    | `#C7D6E6` | Domain dot: scientific computing            |
 
 Measured contrast on `--void`: ink 16.6:1, dim 6.9:1, sol 12.6:1. Never dim text below
 4.5:1 (focus/fade states included).
 
 ## Typography
 
-| Role    | Face                        | Notes                                                                                    |
-| ------- | --------------------------- | ---------------------------------------------------------------------------------------- |
-| Display | Newsreader (variable, opsz) | Headings and names. Weight 380–400. Italic + `--sol` only for the hero's closing phrase. |
-| Body    | Schibsted Grotesk           | All running text, labels, skill and planet names.                                        |
-| Data    | IBM Plex Mono               | Only dates, numbers, code and tiny eyebrow labels.                                       |
+| Role    | Face                        | Notes                                                                                                                                                                |
+| ------- | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Display | Newsreader (variable, opsz) | Headings and names. Weight 380–400. The hero's closing phrase upright in `--sol`, its full stop a twinkling star (still with reduced motion; no italic, 2026-12-08). |
+| Body    | Schibsted Grotesk           | All running text, labels, skill and planet names.                                                                                                                    |
+| Data    | IBM Plex Mono               | Only dates, numbers, code and tiny eyebrow labels.                                                                                                                   |
 
 Scale: h1 `clamp(2.05rem, 3.7vw, 3.35rem)`, h2 `clamp(1.85rem, 3.2vw, 2.6rem)`, title
 1.875rem (panel, role and card titles, the email), h3 1.5rem, h4 1.25rem (project rows),
@@ -91,7 +91,7 @@ All tokens live in `src/styles/tokens.css`; values taken from the concept.
   star, live demos and selection; "Play the timeline" is an outlined button.
 - Section order: Hero (system) → Projects → Experience → Skills → Contact → Footer.
 - Nav: name (left); Projects, Experience, Skills, Contact, **Resume** (outlined) right.
-  Phones hide the links and keep the name.
+  Phones hide the section links and keep the name and "Resume".
 
 ## Sky
 
@@ -167,9 +167,12 @@ All tokens live in `src/styles/tokens.css`; values taken from the concept.
 
 - Camera: fly 1.9 s, hop between planets 2.3 s, return 1.5 s, eased; instant for reduced
   motion. Panel fades in after 0.75 s; landing screen after 0.95 s.
-- Panel (right on desktop, bottom sheet on phones): domain · month, "← Back to system Esc",
+- Panel (desktop: its right edge on the content column's, mirroring the preview's left edge, so
+  the two stay ~80 px apart on wide screens; phones: a bottom sheet whose rows keep their
+  height and scroll): domain · month, "← Back to system Esc" (no Esc hints on touch screens),
   title, one-liner, tabs "The short version" / "Engineering log", actions ("Land: open the
-  live demo ↗" primary + "Source code ↗", or "Read the source ↗"), stack tags,
+  live demo ↗" primary + "Source code ↗", or "Read the source ↗"), stack names (plain mono
+  links, no chips),
   previous / count / next.
 - With media (desktop): planet moves to the upper left, screen (16:10, rounded 4 px, soft
   shadow) appears bottom-left with caption and dots for multiple items. Click → lightbox
@@ -225,7 +228,8 @@ the home page link here; the whole row is the target and the open project is hig
 
 Rows (each links to its project page): month · name (display) · domain dot + label · one-liner · status ("Live demo" in
 accent or "In development"). Section fact: "5 solo builds · 4 live demos". "Earlier work"
-links to older repositories with years. Phones stack: date + status, name, domain,
+links to older repositories with years, under readable names (course documents and small
+scripts left out). Phones stack: date + status, name, domain,
 one-liner.
 
 ## Experience timeline
@@ -293,7 +297,8 @@ one-liner.
 - Star size `2.6 + 2.3·√count`; filled = projects, hollow = roles, cold ring = both;
   skills used 3+ times are bold.
 - Resting state: ≤ 30 group lines (shortest tree per group), all labels readable, overview
-  panel ("35 skills", groups and sources, "Most used" list).
+  panel ("35 skills", groups and sources; no "Most used" list since 2026-12-08: the
+  grouped list below already has every skill and count).
 - Select: star turns `--sol`, co-used skills stay bright, others fade to 24%; panel lists
   projects and roles with links; "Clear ×" or empty-sky click returns to overview. Filter
   All / Projects / Experience.
@@ -308,7 +313,7 @@ one-liner.
   stroke halo; the SVG never draws narrower than 772 px, so every label is ≥ 12 px. The
   chart sits beside the overview (2.6 : 1) from 1180 px and stacks above it below that;
   under 804 px it scrolls with "Swipe the constellation sideways →". The overview is static
-  HTML (count, groups and sources, "Most used" top six with filled / hollow icons), so it
+  HTML (count, groups and sources), so it
   reads without JavaScript.
 - Selection, implemented in 6.2 (`src/features/constellation/selection.ts`, data embedded as
   JSON at build time): stars become buttons (name starts with the skill; `aria-pressed`,
@@ -319,7 +324,7 @@ one-liner.
   The panel shows "Selected skill", "Clear ×", the name, "n projects · m roles · used with
   k skills", then Projects (domain-coloured dot; links carry `data-visit`, which the
   explorer opens in place, falling back to the project page) and Experience (hollow dot;
-  `#role-…` links that select the role in the timeline). "Most used" entries become buttons.
+  `#role-…` links that select the role in the timeline).
   Clear, Escape on a star or a click on empty sky returns to the overview. The filter (All /
   Projects / Experience, `aria-pressed`, shown only with JavaScript) dims other stars to
   12 % and their lines, takes them out of the tab order, recounts the overview and drops a
@@ -358,7 +363,7 @@ The timeline and constellation enhance these lists, which are always in the HTML
 - Black hole: ray-traced Schwarzschild lensing, thin disk from r = 3 to 8.8 (Rs = 1),
   Doppler-brightened, slow differential rotation, amber palette. Desktop: backdrop to the
   right, ~82 vw wide, faded under the left column. Phone: banner above the heading.
-  Caption "Ray-traced live in your browser".
+  Caption "Ray-traced live in your browser", centred under the hole.
 - Implemented in 7.2 (`src/features/blackhole/`): the concept's shader as is (GLSL ES 1.00,
   WebGL 1), one full-screen triangle. The module (2.7 KB gzip) loads when Contact is within
   600 px; the figure is `hidden` in the HTML, laid out invisibly (`data-pending`) while it

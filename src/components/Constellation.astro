@@ -20,9 +20,6 @@ interface Props {
 const { core, groups, total, projectCount, roleCount } = Astro.props;
 const c = layoutConstellation(core, groups);
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
-const mostUsed = [...(core ? [core] : []), ...groups.flatMap((g) => g.skills)]
-  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
-  .slice(0, 6);
 const allSkills = [...(core ? [core] : []), ...groups.flatMap((g) => g.skills)];
 // What the panel lists for each skill, and the skills used alongside it.
 const data: ConstellationData = {
@@ -152,15 +149,9 @@ const description =
       {plural(groups.length, 'group')} · from {plural(projectCount, 'project')} and{' '}
       {plural(roleCount, 'role')}
     </p>
-    <ul data-panel-list>
-      <li class="list-head">Most used</li>
-      {mostUsed.map((skill) => (
-        <li>
-          <i class:list={['ico', { role: skill.projects.length === 0 }]} aria-hidden="true" />
-          {skill.name} · {skill.count}
-        </li>
-      ))}
-    </ul>
+    {/* Filled with the selected skill's projects and roles; the overview lists nothing (the
+        grouped list below already has every skill and count). */}
+    <ul data-panel-list></ul>
   </div>
 </div>
 <script

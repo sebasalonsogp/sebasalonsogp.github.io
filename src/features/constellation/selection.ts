@@ -25,8 +25,6 @@ export interface ConstellationData {
 
 type Filter = 'all' | 'project' | 'role';
 
-const MOST_USED = 6;
-
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, className?: string, text?: string) {
@@ -117,17 +115,6 @@ export function enhanceConstellation(section: HTMLElement): { dispose(): void } 
       'project',
     )} and ${plural(data.roleCount, 'role')}`;
     list.replaceChildren();
-    heading('Most used');
-    for (const name of pool.slice(0, MOST_USED)) {
-      const skill = data.skills[name]!;
-      const item = el('li');
-      const button = el('button');
-      button.type = 'button';
-      button.append(icon(skill.projects.length === 0), `${name} · ${skill.count}`);
-      button.addEventListener('click', () => select(name));
-      item.append(button);
-      list.append(item);
-    }
   };
 
   const select = (name: string) => {

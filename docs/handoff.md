@@ -552,6 +552,25 @@ scrolls up and opens the visit` timed out in Chromium and passed on retry (watch
   estimate was low (6.9 → 7.45 px), so "Founding software engineer" now gets its own row.
 - Checked at 1440×900 and 390×844 in Chrome. verify clean; 190 passed, 2 skipped.
 
+## UI review, round 2 (2026-12-08, branch `feat/ui-review-2`)
+
+- Sebastian's decisions on review items 6–10, plus two of his own:
+  - Hero: "down to the math" upright (italic read as AI to him); its full stop is a small
+    twinkling star (`.stop` in `Hero.astro`; the "." stays in the text, still with reduced
+    motion).
+  - Visit: the desktop panel anchors to the content column (was the window edge), so preview
+    and panel stay ~80 px apart; at 2000 px they had drifted 1,000+ px apart.
+  - Skills overview: no "Most used" list. Earlier work: five repos under readable names
+    (from their code and READMEs); `csc431finalpackage` (documents) and `ZoomAutoBot` dropped.
+  - Visit stack: plain mono links. Esc hints hidden on touch screens. Phone header shows
+    "Resume". Black-hole caption centred under the hole. Domain "Scientific computing".
+- Found and fixed: a project URL loaded directly showed its planet in the star's shadow
+  within seconds (orbits were still easing to a stop after the side-lit yaw was chosen, and
+  the planets had not been placed yet). Direct loads now start with orbits stopped.
+- Not done: the moon passing behind the preview's top edge on some visits (the preview is
+  in front, which reads as depth); left as is. 10c (hint full stop) did not exist.
+- verify clean; 190 passed, 2 skipped. Checked in Chrome at 1440, 2000 and 390 px.
+
 ## Next task
 
 Phase 8 checkpoint (release candidate): Sebastian works through `docs/release-candidate.md`.

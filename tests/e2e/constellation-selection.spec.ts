@@ -141,18 +141,12 @@ test.describe('constellation selection', () => {
     expect(await marked(page, 'is-off')).toEqual([]);
   });
 
-  test('keyboard focus selects a star, and the most used list selects too', async ({ page }) => {
+  test('keyboard focus selects a star', async ({ page }) => {
     await page.getByRole('button', { name: 'Experience', exact: true }).focus();
     await page.keyboard.press('Tab');
     const focused = await page.evaluate(() => document.activeElement?.getAttribute('data-skill'));
     expect(focused).toBeTruthy();
     await expect(panelTitle(page)).toHaveText(focused!);
-
-    await page.getByRole('button', { name: 'Clear ×' }).click();
-    const first = page.locator('#constellation-panel li:not(.list-head) button').first();
-    const name = (await first.textContent())!.split(' · ')[0]!;
-    await first.click();
-    await expect(panelTitle(page)).toHaveText(name);
   });
 
   test('a skill tag in the timeline selects its star, again on a second click', async ({

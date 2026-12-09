@@ -690,6 +690,10 @@ export function mountExplorer(hero: HTMLElement): ExplorerController | null {
   cam = explorePoseNow();
   if (initial && indexOf.has(initial)) {
     history.replaceState({ project: initial, fromHome: false } satisfies RouteState, '');
+    // Orbits already stopped, and the planets placed, so the side-lit yaw chosen for this
+    // visit stays side-lit (otherwise the planet drifted on into the star's shadow).
+    timeScale = 0;
+    bodies.place(simTime, spin);
     visit(initial, { history: 'none', focus: false, instant: true });
   } else {
     history.replaceState({ project: null } satisfies RouteState, '');

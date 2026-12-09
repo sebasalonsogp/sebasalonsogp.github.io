@@ -70,10 +70,13 @@ const { eager = false } = Astro.props;
     mask-image: linear-gradient(to right, transparent 0%, rgb(0 0 0 / 0.35) 22%, #000 46%);
   }
 
+  /* Centred under the hole (the shader draws it at the canvas centre), not in the corner. */
   figcaption {
     position: absolute;
-    right: 12%;
-    bottom: 10%;
+    left: 50%;
+    bottom: 12%;
+    transform: translateX(-50%);
+    white-space: nowrap;
     font-size: var(--s-cap);
     color: var(--dim);
     text-shadow: var(--halo);
@@ -98,6 +101,7 @@ const { eager = false } = Astro.props;
       position: static;
       margin-top: -8px;
       text-align: center;
+      transform: none;
     }
   }
 </style>

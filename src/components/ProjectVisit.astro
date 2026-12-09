@@ -278,7 +278,7 @@ const projectPath = (id: string) => withBase(`projects/${id}/`);
   .v-stack {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 0 16px;
     padding: 12px 0 0;
     border-top: 1px solid var(--rule);
     list-style: none;
@@ -286,16 +286,16 @@ const projectPath = (id: string) => withBase(`projects/${id}/`);
 
   .stk {
     display: inline-block;
-    padding: 3px 8px;
-    border: 1px solid var(--faint);
-    border-radius: var(--radius-1);
+    padding: 4px 0;
+    font-family: var(--f-data);
     font-size: var(--s-cap);
+    color: var(--dim);
     text-decoration: none;
-    transition: border-color var(--dur-fast);
+    transition: color var(--dur-fast);
   }
 
   .stk:hover {
-    border-color: var(--sol);
+    color: var(--ink);
   }
 
   .v-nav {
