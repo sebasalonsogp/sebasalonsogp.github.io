@@ -537,6 +537,18 @@ scrolls up and opens the visit` timed out in Chromium and passed on retry (watch
   run only `a11y`, `home`, `projects`, `journey`, `not-found`, `contact` (34 each, from ~122).
   Local: 189 passed, 2 skipped in 2.2 min (was 364 / 5 in ~9 min).
 
+## CI sharded (2026-12-09)
+
+- Asked by Sebastian: shorter CI. Deploys took ~8.5 min: browser tests 6.5 min on one
+  runner, then a separate build job repeated `npm ci` and the build.
+- `ci.yml` now has a **static** job (format, check, build, budgets, audit; uploads the Pages
+  artifact when deploy.yml asks) and an **e2e** job split into 3 Playwright shards, all in
+  parallel. `deploy.yml` dropped its build job and deploys the checked build; its `pages`
+  concurrency moved to the deploy job, so a newer push to `main` cancels the older run's
+  checks instead of queueing behind them. No tests or checks were removed (the suite was
+  already trimmed on 2026-12-08; the overlapping pairs reviewed cover different paths).
+- Also deleted every merged branch, local and remote; only `main` remains.
+
 ## UI review fixes (2026-12-08, branch `fix/visit-polish`)
 
 - Unslop review of the live site: light polish, no template signs. Sebastian chose the phone

@@ -29,20 +29,26 @@ paths. No SPA rewrites are needed.
 
 ## Workflows
 
-- `.github/workflows/ci.yml` — in the Playwright container: format, Astro + TypeScript
-  checks, build, size budgets, `npm audit` of shipped dependencies, and Playwright + axe
-  (every test in Chromium; accessibility, layout, keyboard and journey tests also in Firefox
-  and WebKit). About 5 minutes. Runs on pull requests and manual dispatch, and is reusable
-  (`workflow_call`). Lighthouse is not in CI: run `npm run lighthouse` locally after
-  performance-sensitive changes and before launch.
+- `.github/workflows/ci.yml` — two jobs in parallel:
+  - **static** (plain runner, ~1 min): format, Astro + TypeScript checks, build, size budgets
+    and `npm audit` of shipped dependencies. When called with `pages: true` it uploads the
+    `dist/` it just checked with `actions/upload-pages-artifact` (v5.0.0).
+  - **e2e** (Playwright container, 3 shards via `--shard`): Playwright + axe (every test in
+    Chromium; accessibility, layout, keyboard and journey tests also in Firefox and WebKit).
+    About 2–3 minutes per shard.
+
+  Runs on pull requests and manual dispatch, and is reusable (`workflow_call`). A newer run
+  on the same ref cancels the older one. Lighthouse is not in CI: run `npm run lighthouse`
+  locally after performance-sensitive changes and before launch.
+
 - `.github/workflows/github-data.yml` — Mondays and on demand: refreshes
   `src/data/github.json` and opens a pull request when it changed (docs/content.md).
 - `.github/workflows/deploy.yml` — on push to `main` (and manual dispatch):
-  1. **check** calls `ci.yml`; nothing deploys unless it passes.
-  2. **build** runs `npm run build` and uploads `dist/` with
-     `actions/upload-pages-artifact` (v5.0.0).
-  3. **deploy** publishes with `actions/deploy-pages` (v5.0.1) into the `github-pages`
-     environment. Only this job gets `pages: write` and `id-token: write`.
+  1. **check** calls `ci.yml` with `pages: true`; nothing deploys unless every job passes,
+     and the deployed build is the one that was checked.
+  2. **deploy** publishes with `actions/deploy-pages` (v5.0.1) into the `github-pages`
+     environment, one at a time (`pages` concurrency, never cancelled). Only this job gets
+     `pages: write` and `id-token: write`.
 - Actions are pinned to commit SHAs. In repository settings, set Pages source to "GitHub
   Actions"; optionally require the CI check on pull requests to `main`.
 - A build with `--base /portfolio/` was checked: every root-relative URL picks up the base,
