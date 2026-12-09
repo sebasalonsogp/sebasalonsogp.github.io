@@ -38,6 +38,16 @@ test.describe('constellation selection', () => {
     await page.goto('/');
   });
 
+  test('a name in the list below selects its star and brings the chart into view', async ({
+    page,
+  }) => {
+    const name = page.locator('#skills .group button.name', { hasText: 'PostgreSQL' });
+    await name.click();
+    await expect(panelTitle(page)).toHaveText('PostgreSQL');
+    await expect(page.locator('#skills .star[data-skill="PostgreSQL"]')).toHaveClass(/is-selected/);
+    await expect(page.locator('#skills svg')).toBeInViewport();
+  });
+
   test('stars become buttons named by their label', async ({ page }) => {
     await expect(page.locator('#skills svg')).toHaveAttribute('role', 'group');
     await expect(page.locator('[data-constellation-controls]')).toBeVisible();

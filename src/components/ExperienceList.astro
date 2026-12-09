@@ -92,6 +92,16 @@ const key = [
         </li>
       ))}
     </ol>
+    {/* Step through the roles in time order without going back to the chart (selection.ts). */}
+    <nav class="steps" aria-label="Roles" data-role-steps hidden>
+      <button type="button" data-step="-1">
+        ← Earlier role
+      </button>
+      <span class="mono" data-step-count></span>
+      <button type="button" data-step="1">
+        Later role →
+      </button>
+    </nav>
 
     {/* Shown only by playback (src/features/timeline/playback.ts): its opening and closing. */}
     <div class="entry status" id="timeline-intro" hidden>
@@ -348,6 +358,44 @@ const key = [
 
   .link {
     margin: 14px 0 0;
+  }
+
+  .steps {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--sp-4);
+    margin-top: var(--sp-5);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--rule);
+  }
+
+  .steps[hidden] {
+    display: none;
+  }
+
+  .steps button {
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: var(--s-small);
+    color: var(--dim);
+    cursor: pointer;
+    transition: color var(--dur-fast);
+  }
+
+  .steps button:hover:not(:disabled) {
+    color: var(--ink);
+  }
+
+  .steps button:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .steps .mono {
+    font-variant-numeric: tabular-nums;
   }
 
   @media (max-width: 760px) {

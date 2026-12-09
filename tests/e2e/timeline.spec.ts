@@ -157,6 +157,30 @@ test.describe('timeline selection', () => {
     await page.goto('/');
   });
 
+  test('earlier and later step through the roles in time order, stopping at the ends', async ({
+    page,
+  }) => {
+    const steps = page.locator('[data-role-steps]');
+    const later = steps.getByRole('button', { name: 'Later role →' });
+    const earlier = steps.getByRole('button', { name: '← Earlier role' });
+    await expect(steps).toBeVisible();
+    // Walk back to the first role, then forward to the last, reading each start in turn.
+    while (await earlier.isEnabled()) await earlier.click();
+    await expect(steps.locator('[data-step-count]')).toHaveText(/^1 of \d+$/);
+    const total = Number(
+      (await steps.locator('[data-step-count]').textContent())!.split(' of ')[1],
+    );
+    const starts: number[] = [];
+    for (let i = 0; i < total; i++) {
+      const [id] = await shownEntries(page);
+      starts.push(Number(await button(page, id!).getAttribute('data-t0')));
+      if (i < total - 1) await later.click();
+    }
+    expect(starts).toEqual([...starts].sort((a, b) => a - b));
+    await expect(later).toBeDisabled();
+    await expect(steps.locator('[data-step-count]')).toHaveText(`${total} of ${total}`);
+  });
+
   test('roles and the band become buttons for their list entries', async ({ page }) => {
     await expect(page.locator('#experience svg')).toHaveAttribute('role', 'group');
     const buttons = page.locator('#experience [data-entry]');

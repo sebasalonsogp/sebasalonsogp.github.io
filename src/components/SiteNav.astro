@@ -81,11 +81,15 @@ const links = [
     color: var(--ink);
   }
 
+  /* The nav's button is the page's outlined button at the same 44 px, never smaller. */
   ul :global(.nav-cta) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1em;
     color: var(--ink);
     border: 1px solid var(--faint);
     border-radius: var(--radius-1);
-    padding: 6px 12px;
   }
 
   ul :global(.nav-cta:hover) {
